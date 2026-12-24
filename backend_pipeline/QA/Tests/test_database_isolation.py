@@ -18,7 +18,6 @@ class DatabaseConfigurationTests(unittest.TestCase):
     def test_selected_environment_needs_only_its_reader_settings(self):
         for setup, target, prefix in (
             ("streamlit_prod", "prod", "DB"),
-            ("railway_prod", "prod", "DB"),
             ("streamlit_testing", "test", "TEST_DB"),
         ):
             settings = {
@@ -33,7 +32,7 @@ class DatabaseConfigurationTests(unittest.TestCase):
                 self.assertIn("authSource=admin", uri)
 
     def test_missing_and_invalid_deployment_never_selects_production(self):
-        for setup in (None, "", "testing", "null"):
+        for setup in (None, "", "testing", "null", "railway_prod"):
             with self.subTest(setup=setup), \
                  patch("backend.db.DBFactory.get_secret", return_value=setup), \
                  self.assertRaisesRegex(ValueError, "DEPLOYMENT_SETUP"):

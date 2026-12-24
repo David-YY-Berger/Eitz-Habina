@@ -30,7 +30,7 @@ the workloads or their shared capacity.
    Review your existing production reader and writer separately; do not modify them
    without checking the impact on existing services.
 3. In **Network Access**, add the operator computer's current public IP to both projects
-   for copy/restore, preferably temporarily. Add only the necessary Streamlit or Railway
+   for copy/restore, preferably temporarily. Add only the necessary Streamlit
    outbound IP ranges when available. Atlas uses a project-wide access list; home IPs
    can change. If a hosted provider cannot supply a stable restricted range, evaluate
    the risk before allowing `0.0.0.0/0`; it allows connections from anywhere and is not
@@ -43,9 +43,8 @@ the workloads or their shared capacity.
 5. In each Streamlit app's **Settings → Secrets**, add its settings as root-level TOML
    strings. Set `DEPLOYMENT_SETUP="streamlit_prod"` on production and
    `DEPLOYMENT_SETUP="streamlit_testing"` on testing. Set only that environment's URI
-   and reader credentials from the table below, and `EITZ_DB_READ_ONLY="true"`.
-   Railway uses `railway_prod` and production reader settings. Do not put writer or
-   production credentials on the testing website. Preserve other existing app secrets.
+   and reader credentials from the table below,    and `EITZ_DB_READ_ONLY="true"`. Do not put writer or production credentials on
+   the testing website. Preserve other existing app secrets.
    The site and MCP URLs are derived from `DEPLOYMENT_SETUP`. See [Streamlit secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management).
 6. On the operator machine, securely set the relevant variables for both clusters
    before a copy; set `DEPLOYMENT_SETUP` for ordinary scripts. Confirm each URI and
@@ -142,8 +141,9 @@ preview configure both URIs and both readers; to apply it, configure the product
 and temporarily put the test restore admin in the test writer variables. For
 test-to-production, use the test reader and the temporary production restore admin.
 
-`streamlit_prod` and `railway_prod` select production; `streamlit_testing` selects
-test. Missing/invalid deployment or required selected-target settings fail explicitly.
+`streamlit_prod` selects production; `streamlit_testing` selects test. Missing/invalid
+deployment or required selected-target settings fail explicitly. `railway_prod` is no
+longer a supported deployment setting.
 Unrelated environment secrets are not required. `EITZ_DB_READ_ONLY=true`, missing or
 invalid blocks application-managed writes; set it to `false` deliberately for writes.
 Population connections can create indexes immediately; production population requires

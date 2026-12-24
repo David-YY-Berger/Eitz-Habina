@@ -4,7 +4,7 @@ A public, read-only operations dashboard inside the regular Streamlit app. It sh
 health of the web app, the MCP server and Redis, plus the audit of recent UI actions and MCP
 tool calls. It is **not** linked from any menu; open `{site}/system_monitor` directly.
 
-Runs unchanged on every deployment: `railway_prod`, `streamlit_prod`, `streamlit_testing`.
+Runs on the supported deployment setups: `streamlit_prod` and `streamlit_testing`.
 
 ## What the page shows
 
@@ -57,8 +57,8 @@ Redis (Upstash REST API or Redis protocol URL) is used only for these two capped
 | `eitz:{DEPLOYMENT_SETUP}:actions` | 30 |
 | `eitz:{DEPLOYMENT_SETUP}:mcp_calls` | 100 |
 
-`{DEPLOYMENT_SETUP}` is `railway_prod`, `streamlit_prod` or `streamlit_testing`, so the three
-setups never mix even when they share one free Redis database.
+`{DEPLOYMENT_SETUP}` is `streamlit_prod` or `streamlit_testing`, so their audit
+lists never mix even when they share one free Redis database.
 
 ### Configuration
 
@@ -70,8 +70,9 @@ setups never mix even when they share one free Redis database.
 | `REDIS_URL_<SETUP>` | Optional setup-specific legacy Redis URL; takes precedence over the shared URL |
 | `MCP_HEALTH_URL` | Optional override of the probed MCP health URL |
 
-Set them as Railway variables and Streamlit Cloud secrets (web app **and** the separate MCP
-app, because both write). Never commit them. For the shared Upstash database, configure
+Set them as Streamlit Cloud secrets (web app **and** the separate MCP app, because
+both write). Add them to the Render service environment if/when MCP moves there.
+Never commit them. For the shared Upstash database, configure
 `DEPLOYMENT_SETUP` correctly on each app. The monitor code restricts its audit reads and
 writes to that setup's `eitz:<setup>:` key namespace. This is **logical separation only**:
 any deployment holding the shared Upstash token can still access every key in the database.
@@ -85,9 +86,9 @@ silently (one warning is logged), and the monitor shows "Redis not configured/un
 
 1. Create a Redis database at Upstash.
 2. Copy its HTTPS REST URL and write-capable token.
-3. Add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` to: Railway variables, the
-   Streamlit prod app secrets, the Streamlit testing app secrets, and the Streamlit
-   prod/testing MCP app secrets.
+3. Add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` to the Streamlit
+   prod/testing website and MCP app secrets, and to Render's environment if the
+   MCP service is hosted there.
 4. Open `/system_monitor` on each deployment and check Redis shows "connected" and the
    key prefix of that setup.
 
@@ -109,7 +110,7 @@ so treat them as pseudonymous, not anonymous). Do not add personal data to event
 
 The MCP runs `stateless_http=True`, so the protocol has no session id. `identify_caller`
 uses, in order: the `Mcp-Session-Id` header (if a client sends one), else a hash of
-`X-Forwarded-For` (first hop; nginx forwards it on Railway) + `User-Agent`. Calls from the
+`X-Forwarded-For` (first hop, supplied by the hosting proxy) + `User-Agent`. Calls from the
 same session id more than 30 minutes apart start a new session block.
 
 ## Known limitations

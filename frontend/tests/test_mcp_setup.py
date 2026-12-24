@@ -13,12 +13,12 @@ class McpSetupTests(unittest.TestCase):
     def test_page_only_shows_the_standard_server_url(self):
         streamlit = MagicMock()
         with patch.object(mcp_setup, "st", streamlit), \
-             patch.dict("os.environ", {"MCP_ENABLED": "true", "DEPLOYMENT_SETUP": "railway_prod"}):
+             patch.dict("os.environ", {"MCP_ENABLED": "true", "DEPLOYMENT_SETUP": "streamlit_prod"}):
             mcp_setup.render("en")
 
         self.assertEqual(
             streamlit.code.call_args_list,
-            [call("https://eitz-habina-prod.up.railway.app/mcp", language=None)],
+            [call("https://eitz-habina-mcp.streamlit.app/", language=None)],
         )
         rendered_text = " ".join(
             str(call.args[0])
@@ -95,7 +95,7 @@ class McpSetupTests(unittest.TestCase):
     def test_hebrew_content_is_rtl_and_server_url_remains_ltr(self):
         streamlit = MagicMock()
         with patch.object(mcp_setup, "st", streamlit), \
-             patch.dict("os.environ", {"MCP_ENABLED": "true", "DEPLOYMENT_SETUP": "railway_prod"}):
+             patch.dict("os.environ", {"MCP_ENABLED": "true", "DEPLOYMENT_SETUP": "streamlit_prod"}):
             mcp_setup.render("he")
 
         style = streamlit.markdown.call_args_list[0].args[0]
@@ -109,7 +109,7 @@ class McpSetupTests(unittest.TestCase):
             + [f"mcp_map_{group}" for group in mcp_setup.MCP_TOOL_GROUPS]
             + [f"mcp_example_answer_{example}" for example in mcp_setup.SEFARIA_EXAMPLE_SOURCES],
         )
-        self.assertEqual(streamlit.code.call_args.args[0], "https://eitz-habina-prod.up.railway.app/mcp")
+        self.assertEqual(streamlit.code.call_args.args[0], "https://eitz-habina-mcp.streamlit.app/")
         rendered_text = " ".join(
             str(call.args[0])
             for name in ("markdown", "subheader", "caption")

@@ -9,7 +9,7 @@ population or restore is a separate, explicitly authorized operation.
 
 | Part | Focus | Minimum prerequisite | Outcome |
 |---|---|---|---|
-| [1. Environments and release basics](01-environments.md) | Dev, test, staging, production; Railway retirement | None | A safe release boundary and concrete cutover checklist |
+| [1. Environments and release basics](01-environments.md) | Dev, test, staging, production; deployment boundaries | None | A safe release boundary and concrete cutover checklist |
 | [2. Database isolation and recovery](02-database.md) | Separate DB targets, fixtures, backup and restore | None for design; Part 1 for deployed staging | Tests cannot accidentally write to production; a practiced recovery |
 | [3. Docker and local Compose](03-containers.md) | Images, containers, local networking and volumes | None; Part 2 for a working isolated DB | Run the app and a disposable database locally |
 | [4. CI/CD and supply chain](04-cicd.md) | Automated tests, build, promotion, rollback | None for CI; Parts 1–2 for safe staging promotion | Repeatable checks without production credentials |
@@ -25,13 +25,12 @@ A module marked as dependent on another can still be read independently.
 
 ## Agreed direction
 
-- Keep the public app on Streamlit Community Cloud; measure requirements before
-  choosing any fallback. Remove the Fly.io deployment workflow, but preserve the
-  existing Railway-compatible Docker path so Railway can be restored if wanted.
-- Separate production and testing Community Cloud MCP apps can use
-  `mcp_cloud/app.py`, which serves the existing research MCP and its information
-  page at the app's root URL. Deploy and verify both before claiming they are
-  available; the separate main website still uses `streamlit_app.py`.
+- Keep the public app on Streamlit Community Cloud. Railway is unsupported: its
+  deployment selection, URLs, and combined Docker/nginx path have been removed.
+- The current code points production and testing MCP URLs at separate Community
+  Cloud apps running `mcp_cloud/app.py`. Render is the planned MCP host, but its
+  public URL is not configured; update the URL table when that endpoint is known.
+  The separate main website still uses `streamlit_app.py`.
 - Use a separate Atlas Free project and cluster for testing. The code supports this,
   but until its target, permissions and app configuration are verified, the
   current testing site remains **not isolated**; never substitute production.
@@ -70,15 +69,12 @@ A module marked as dependent on another can still be read independently.
 - `DBFactory` selects `DB_URI` or `TEST_DB_URI` using the required deployment setting;
   app calls use the historically named `get_prod_db_mongo()` and a process-wide
   `DBapiMongoDB` singleton. Restart processes after changing targets.
-- The repository has a Dockerfile for Railway's nginx + Streamlit + optional MCP
-  setup and frontend unit tests. The Fly deployment workflow was present and GitHub
-  reported it active; its latest run failed. It is being removed by this plan, not
-  treated as a test or release gate. The deletion must reach GitHub before the remote
-  workflow is gone; verify its status and check whether its token or Fly service is
-  used elsewhere before revoking credentials or retiring resources.
-- The Streamlit site can remain public while Railway is removed. Hosted MCP
-  behavior and database access must be demonstrated before Railway's endpoint is
-  considered replaced.
+- No Dockerfile or provider-specific deployment configuration is checked in.
+  The repository's supported hosted website is Streamlit Community Cloud. Render
+  is the planned MCP host, but its public URL is not configured here yet; the
+  MCP setup page currently advertises the known Streamlit MCP apps.
+- Repository changes do not stop, delete, or verify external provider services.
+  Confirm remote deployment and credential status directly with each provider.
 - A public `/system_monitor` page shows host health, MCP reachability and the last
   30 UI actions / 100 MCP calls, stored in capped lists in a free Upstash Redis database
   (`REDIS_URL`, keys prefixed per `DEPLOYMENT_SETUP`). Redis is optional: without it the

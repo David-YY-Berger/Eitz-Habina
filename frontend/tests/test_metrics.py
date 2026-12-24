@@ -17,14 +17,13 @@ from pages import source_search
 from backend.app.SourceSearchQuery import SourceSearchQuery
 
 
-@patch.dict("os.environ", {"DEPLOYMENT_SETUP": "railway_prod"})
+@patch.dict("os.environ", {"DEPLOYMENT_SETUP": "streamlit_prod"})
 @patch("backend.monitoring.audit.get_action_log", new=MagicMock())
 class MetricsTests(unittest.TestCase):
     def test_testing_environment_follows_deployment_setup(self):
         for setup, expected in (
             ("streamlit_testing", True),
             ("streamlit_prod", False),
-            ("railway_prod", False),
         ):
             with self.subTest(setup=setup), patch.dict("os.environ", {"DEPLOYMENT_SETUP": setup}):
                 self.assertEqual(metrics.is_testing_environment(), expected)

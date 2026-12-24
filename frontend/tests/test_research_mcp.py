@@ -376,7 +376,7 @@ class ResearchMcpTests(unittest.TestCase):
         self.assertEqual(names, ["DEPLOYMENT_SETUP", "DB_URI", "DB_BT_USERNAME", "DB_BT_PASSWORD"])
         self.assertTrue(constructor.call_args.kwargs["ensure_indexes"])
 
-    @patch.dict(os.environ, {"DEPLOYMENT_SETUP": "railway_prod"})
+    @patch.dict(os.environ, {"DEPLOYMENT_SETUP": "streamlit_prod"})
     def test_protocol_errors_do_not_expose_backend_exception(self):
         app = research.mcp.streamable_http_app()
         with patch.object(research, "_enqueue_mcp_metric") as enqueue, \

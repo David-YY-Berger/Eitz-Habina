@@ -4,7 +4,12 @@
 
 Eitz-Habina is an open-source research project for Torah sources. It organizes passages and connects people, places, and other entities through relationships found in those passages.
 
-[Explore the app](https://eitz-habina-prod.up.railway.app/) · [Developer documentation](control_docs/README.md)
+[Explore the app](https://eitz-habina.streamlit.app/) · [Developer documentation](control_docs/README.md)
+
+The website is hosted on Streamlit Community Cloud. Railway is unsupported, and its
+deployment code and combined Docker/nginx setup have been removed. The MCP link below
+still uses the configured Streamlit endpoint; Render is planned, but its URL is not
+configured in the repository yet.
 
 <div align="center">
 
@@ -22,7 +27,7 @@ Eitz-Habina is an open-source research project for Torah sources. It organizes p
 - **Search numbers:** find occurrences of numbers and related units in the sources.
 - **Check the sources:** results link back to source passages so you can review the text in context.
 
-The app also provides an [MCP interface](https://eitz-habina-prod.up.railway.app/mcp) for accessing the project’s data with compatible AI tools.
+The app also provides an [MCP interface](https://eitz-habina-mcp.streamlit.app/) for accessing the project’s data with compatible AI tools.
 
 ## Sources and how it works
 

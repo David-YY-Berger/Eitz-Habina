@@ -54,7 +54,7 @@ log = logging.getLogger(__name__)
 try:
     _MCP_HOST = urlsplit(MCP_URLS[get_deployment_setup()]).hostname
 except ValueError:
-    _MCP_HOST = urlsplit(MCP_URLS[DeploymentSetup.RAILWAY_PROD]).hostname
+    _MCP_HOST = urlsplit(MCP_URLS[DeploymentSetup.STREAMLIT_PROD]).hostname
 _similarity_lock = threading.Lock()
 EntityTab = Literal["people", "places", "nations", "tribes", "numbers", "animals", "foods", "plants"]
 PageSize = Annotated[int, Field(ge=1, le=50)]

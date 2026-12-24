@@ -24,8 +24,8 @@ from system_common.Constants import (
 try:
     BASE_URL = get_deployment_url()
 except ValueError:
-    # Tools that import paths without a deployment (e.g. pipeline scripts) get the Railway URL.
-    BASE_URL = DEPLOYMENT_URLS[DeploymentSetup.RAILWAY_PROD]
+    # Tools that import paths without a deployment (e.g. pipeline scripts) get the public site URL.
+    BASE_URL = DEPLOYMENT_URLS[DeploymentSetup.STREAMLIT_PROD]
 PARAM_ADMIN = "admin"
 PARAM_NAVIGATION_ORIGIN = "via"
 PARAM_LANG = "lang"                   # "en" | "he"; carried on every URL

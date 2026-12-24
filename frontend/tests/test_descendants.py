@@ -30,7 +30,7 @@ def rel(child, parent, rel_type=RelType.childOfFather, key=""):
     return Rel(key=key, term1=child, term2=parent, rel_type=rel_type)
 
 
-@patch.dict("os.environ", {"DEPLOYMENT_SETUP": "railway_prod"})
+@patch.dict("os.environ", {"DEPLOYMENT_SETUP": "streamlit_prod"})
 @patch("backend.monitoring.audit.get_action_log", new=MagicMock())
 class LineageTests(unittest.TestCase):
     def setUp(self):

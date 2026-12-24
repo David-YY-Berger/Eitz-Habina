@@ -15,37 +15,29 @@ For a podcast: explain image vs container vs volume, port publishing versus
 container-to-container DNS, and why pinning dependencies and minimizing image
 contents help reproduce a deployment.
 
-## Build on the existing app
+## Current deployment boundary
 
-The existing root `Dockerfile` builds a Python virtual environment and runs
-`deploy/start.sh`: nginx, Streamlit, and optionally MCP. It is designed for the
-Railway-style combined deployment; `MCP_ENABLED=false` still starts nginx. Streamlit
-Community Cloud uses `streamlit_app.py` for the main website and
-`mcp_cloud/app.py` for each separate MCP app; it does not build this Dockerfile.
-The deployment requirements include `sentence-transformers`, FAISS and other
-substantial dependencies, so build size, model downloads, memory and cold starts
-must be measured, not assumed small.
+There is no checked-in Dockerfile, Compose file, or container entrypoint. Streamlit
+Community Cloud runs `streamlit_app.py` for the website and `mcp_cloud/app.py` for
+the separately hosted MCP apps. The user plans to host MCP on Render, but no Render
+deployment configuration or endpoint URL is checked in. Railway is unsupported;
+its combined Docker/nginx deployment path has been removed and must not be treated
+as a restorable configuration.
 
-The nginx `/mcp` location forwards `X-Forwarded-For` so MCP calls can be grouped per caller
-(`deploy/nginx.conf.template`). `/mcp` is still the only path routed to MCP, so the MCP
-`/health` endpoint is reached by the web app internally at `127.0.0.1:8502/health`, not through
-nginx. Add `REDIS_URL` to the container's environment to enable the
-[system monitor](../frontend/system_monitor.md) audit; without it the app still runs.
+The application requirements include `sentence-transformers`, FAISS and other
+substantial dependencies, so any future container build would need measured build
+size, model downloads, memory and cold starts.
 
 ## Labs
 
-1. Review the existing Dockerfile, start script and nginx proxy; draw the processes
-   and ports. Build locally and inspect image size and layers. Use personal-use
-   Docker Desktop if its current license applies, or another compatible free
-   container runtime; see [Docker Desktop license](https://docs.docker.com/subscription-billing/desktop-license/).
-2. Keep the existing combined image and entrypoint intact as the Railway return
-   path. If useful for Streamlit-only learning, add a separate image/target rather
-   than changing or replacing the existing one. Exclude `.env`, secrets, backups,
-   virtual environments and generated data via an audited build context/`.dockerignore`.
-   Never bake credentials into an image.
+1. Use a throwaway local directory and a minimal educational Dockerfile; do not
+   add a provider deployment configuration to this repository as part of the lab.
+   Use personal-use Docker Desktop if its current license applies, or another
+   compatible free container runtime; see [Docker Desktop license](https://docs.docker.com/subscription-billing/desktop-license/).
+2. Exclude `.env`, secrets, backups, virtual environments and generated data via an
+   audited build context/`.dockerignore`. Never bake credentials into an image.
 3. Run a local container with non-production configuration and explicitly published
-   loopback port. Keep a Streamlit-only learning target separate from the Railway-
-   compatible image. Pass secrets via an untracked local mechanism, not image build
+   loopback port. Pass secrets via an untracked local mechanism, not image build
    arguments, committed Compose files, terminal transcripts or logs. Container
    environment values can still be inspected by local administrators.
 4. Optionally add a Compose file with app + Mongo and a **named local development
@@ -89,10 +81,9 @@ The online app is Python and Streamlit, with backend logic in the same applicati
 process. MongoDB stores passages in `Sources`, entities and relationships in
 `Graphs`, and FAISS semantic and BM25 keyword search indexes in `Faiss`. Tanach and
 Babylonian Talmud are currently populated; Talmud Yerushalmi, Midrash and Mishna
-are planned. The user intends to keep the Streamlit-hosted site and retire Railway,
-but wants the existing combined Docker deployment path preserved in case Railway is
-needed again. The current image starts Streamlit and nginx, with an optional separate
-MCP process; Community Cloud runs separate website and MCP entrypoints. The MCP
-entrypoint has local tests but its hosted deployments remain to be verified. A local fixture-backed
-container setup described above is a learning goal, not an already isolated test
-environment.
+are planned. The user intends to keep the Streamlit-hosted site and use Render for
+MCP. Railway is unsupported and its combined Docker deployment path has been
+removed. Community Cloud runs separate website and MCP entrypoints; the MCP
+entrypoint has local tests but its hosted deployment remains to be verified. A local
+fixture-backed container setup described above is a learning goal, not an already
+isolated test environment.

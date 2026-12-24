@@ -104,7 +104,7 @@ relationships and passage metadata, and `Faiss` for FAISS semantic and BM25 keyw
 indexes. The current populated corpus is Tanach and Babylonian Talmud; Talmud
 Yerushalmi, Midrash and Mishna are planned. Their eventual size and traffic are
 unknown, so no free hosting fit is guaranteed. The user intends to keep the public
-Streamlit website, retire Railway and preserve a route to restore its Docker setup.
-The Community Cloud MCP entrypoint is locally tested but still needs hosted
+Streamlit website and use Render for MCP. Railway is unsupported and its combined
+Docker path has been removed. The MCP entrypoint is locally tested but still needs hosted
 verification. AWS, GCP, OpenTofu and other hosting choices in this
 module are learning or future options, not infrastructure already deployed.

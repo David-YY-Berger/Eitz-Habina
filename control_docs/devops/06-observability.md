@@ -98,8 +98,8 @@ contains passages, `Graphs` contains entities, relationships and passage metadat
 and `Faiss` contains FAISS semantic and BM25 keyword indexes. Tanach and Babylonian
 Talmud are currently populated; Talmud Yerushalmi, Midrash and Mishna are planned.
 As the corpus grows, storage, memory and search latency may change, so operational
-measurements matter. The user intends to keep the Streamlit website and retire
-Railway, while preserving the option to restore its Docker path. The Community Cloud
+measurements matter. The user intends to keep the Streamlit website and use Render
+for MCP. Railway is unsupported and its combined Docker path has been removed. The
 MCP entrypoint is locally tested but still needs hosted verification. The app already has
 privacy-conscious GA4 usage analytics, but the proposed operational baselines,
 smoke-test review and incident exercises are not implied by those analytics.

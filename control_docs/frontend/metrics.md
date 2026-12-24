@@ -24,8 +24,8 @@ the [Google Analytics setup checklist](google_analytics_setup.md).
   events nor MCP tool events are sent. The shared UI shows a testing banner.
 - Set `GA4_MEASUREMENT_ID` to override the default ID. An invalid ID disables
   tracking and is reported in the browser console.
-- Create a Measurement Protocol API secret for the web stream and set the
-  Railway variable `GA4_API_SECRET` to enable MCP tool events. Keep the secret
+- Create a Measurement Protocol API secret for the web stream and set
+  `GA4_API_SECRET` in the MCP host's environment to enable MCP tool events. Keep the secret
   server-side; MCP users do not need it. The MCP sends aggregate tool name,
   success/failure, and duration only, using one synthetic server client ID.
   MCP calls made through `/mcp?admin=true` are excluded; see
@@ -49,7 +49,7 @@ the [Google Analytics setup checklist](google_analytics_setup.md).
 
 ## Admin opt-out
 
-Open `https://eitz-habina-prod.up.railway.app/?admin=true` before starting an admin session.
+Open `https://eitz-habina.streamlit.app/?admin=true` before starting an admin session.
 The app propagates `admin=true` or `admin=false` through its navigation, search
 URL rewrites, home link, and relationship-source links. The browser remembers
 the setting in **sessionStorage for this tab**, including a reload or a

@@ -26,11 +26,11 @@ class DeploymentEntrypointTests(unittest.TestCase):
                 test_app = AppTest.from_file(str(ROOT / "streamlit_app.py"))
                 test_app._page_hash = _page_hash("mcp_setup")
                 test_app.session_state["lang"] = lang
-                with patch.dict(os.environ, {"MCP_ENABLED": "true", "DEPLOYMENT_SETUP": "railway_prod"}), \
+                with patch.dict(os.environ, {"MCP_ENABLED": "true", "DEPLOYMENT_SETUP": "streamlit_prod"}), \
                      patch.object(PagesManager, "uses_pages_directory", None):
                     test_app.run(timeout=30)
                 self.assertFalse(test_app.exception)
-                self.assertEqual(test_app.code[0].value, "https://eitz-habina-prod.up.railway.app/mcp")
+                self.assertEqual(test_app.code[0].value, "https://eitz-habina-mcp.streamlit.app/")
                 self.assertEqual(len(test_app.code), 1)
                 self.assertEqual(test_app.subheader[0].value, expected)
 
@@ -62,7 +62,7 @@ class DeploymentEntrypointTests(unittest.TestCase):
                 test_app = AppTest.from_file(str(ROOT / "streamlit_app.py"))
                 test_app._page_hash = _page_hash("mcp_setup")
                 test_app.session_state["lang"] = lang
-                with patch.dict(os.environ, {"MCP_ENABLED": "false", "DEPLOYMENT_SETUP": "railway_prod"}), \
+                with patch.dict(os.environ, {"MCP_ENABLED": "false", "DEPLOYMENT_SETUP": "streamlit_prod"}), \
                      patch.object(PagesManager, "uses_pages_directory", None):
                     test_app.run(timeout=30)
                 self.assertFalse(test_app.exception)
@@ -72,7 +72,7 @@ class DeploymentEntrypointTests(unittest.TestCase):
     def test_home_load_runs_shared_app(self):
         test_app = AppTest.from_file(str(ROOT / "streamlit_app.py"))
 
-        with patch.dict(os.environ, {"DEPLOYMENT_SETUP": "railway_prod"}), \
+        with patch.dict(os.environ, {"DEPLOYMENT_SETUP": "streamlit_prod"}), \
              patch.object(PagesManager, "uses_pages_directory", None), \
              patch.object(app.home, "render") as render:
             test_app.run(timeout=30)
@@ -84,7 +84,7 @@ class DeploymentEntrypointTests(unittest.TestCase):
         test_app = AppTest.from_file(str(ROOT / "streamlit_app.py"))
         test_app._page_hash = _page_hash("source_search")
 
-        with patch.dict(os.environ, {"DEPLOYMENT_SETUP": "railway_prod"}), \
+        with patch.dict(os.environ, {"DEPLOYMENT_SETUP": "streamlit_prod"}), \
              patch.object(PagesManager, "uses_pages_directory", None), \
              patch.object(app.source_search, "render") as render:
             test_app.run(timeout=30)

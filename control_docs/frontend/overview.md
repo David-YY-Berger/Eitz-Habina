@@ -122,24 +122,24 @@ Backend data the frontend reads/searches comes from `backend/app/controllers/`
 ## Deployment
 
 Use `streamlit_app.py` as the Streamlit Community Cloud **Main file path**.
-The Docker image uses the same entrypoint for Railway. Do not start
+Do not start
 `frontend/app.py` directly: Streamlit can discover `frontend/pages/` as legacy
 standalone pages and run them without the shared app initialization.
 
 Set `DEPLOYMENT_SETUP` separately on each deployment; its public URL is derived from it,
 including the scheme, for example `https://eitz-habina.streamlit.app/` on
-Community Cloud and `https://eitz-habina-prod.up.railway.app/` on Railway.
+Community Cloud. The repository supports only `streamlit_prod` and
+`streamlit_testing`; Railway is unsupported and its deployment code has been removed.
 This controls generated links and the analytics origin; see [metrics](metrics.md).
-The repository, branch, and new entrypoint must be deployed on both hosts.
-The Railway Docker deployment also serves the read-only MCP endpoint on the
-same domain; see [MCP deployment and access](../app/mcp.md) for its required
-database account and verification steps. Streamlit Community Cloud continues
-to use the standalone Streamlit entrypoint.
+The website and its MCP apps use separate Streamlit Community Cloud entrypoints.
+Render is the planned MCP host, but its URL is not configured in the repository yet;
+the MCP setup page continues to show the current Streamlit MCP URLs. See
+[MCP deployment and access](../app/mcp.md) for database access and verification.
 
 ## requirements.txt is the deployment manifest
 
 `requirements.txt` (repo root) is what Streamlit Community Cloud installs — it must only
-list packages actually imported by `frontend/`, `backend/`, or the Railway MCP server, and it must pip-resolve cleanly
+list packages actually imported by `frontend/`, `backend/`, `research_mcp.py`, or `mcp_cloud/`, and it must pip-resolve cleanly
 (no conflicting pins). `backend/models_db` and `backend/models_dto` use `pydantic`, so it
 stays in this file; `pydantic-ai` (and the rest of the LLM pipeline stack) is only imported
 by `backend_pipeline/` (local data-population scripts), so it does **not** belong here.

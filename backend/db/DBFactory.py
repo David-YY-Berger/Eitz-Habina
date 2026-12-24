@@ -9,7 +9,6 @@ from system_common.SystemFunctions import get_secret
 
 _DEPLOYMENTS = {
     DeploymentSetup.STREAMLIT_PROD: "prod",
-    DeploymentSetup.RAILWAY_PROD: "prod",
     DeploymentSetup.STREAMLIT_TESTING: "test",
 }
 _SETTINGS = {

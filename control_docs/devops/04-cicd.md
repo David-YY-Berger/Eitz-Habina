@@ -19,7 +19,9 @@ gates and the difference between CI passing and real-user availability.
 The repository has no deployment workflow. `.github/workflows/tests.yml` runs only the
 reviewed, isolated test suites; it does not publish or deploy. Keep production credentials
 out of CI and do not add population or live-database tests to the automatic allowlist.
-The checked-in `deploy/start.sh` remains the separate Railway-compatible path.
+No provider-specific deployment path is checked in. Railway's deployment code and
+combined Docker/nginx path were removed; a future Render MCP deployment is not
+configured by this test workflow.
 
 `python run_tests.py` runs the explicit Python test directories and Node's built-in tests
 for the browser metrics client. The runner selects the testing deployment, forces
@@ -55,10 +57,8 @@ destructive cases and are not run by this target.
    If Streamlit Community Cloud's branch-based deployment cannot be gated by the
    chosen free GitHub features, document and test the limitation before enabling
    automatic production deployment; do not treat a green badge as a gate.
-6. Preserve the existing Railway-compatible Docker path as a possible return route.
-   The test workflow does not change deployment. Document the tested commit, testing
-   deployment, production gate, smoke checks and rollback before enabling any release
-   automation.
+6. The test workflow does not deploy. Document the tested commit, testing deployment,
+   production gate, smoke checks and rollback before enabling any release automation.
 
 ## Cost and security guardrails
 
@@ -95,7 +95,8 @@ passages, `Graphs` stores entities, relationships and passage metadata, and `Fai
 stores semantic FAISS and keyword BM25 indexes. Tanach and Babylonian Talmud are
 populated today; Talmud Yerushalmi, Midrash and Mishna are planned. The user intends
 to keep the Streamlit website and learn a full CI/CD release path. No deployment
-workflow is checked in; the Railway-compatible Docker path remains available. The
+workflow or provider-specific deployment configuration is checked in. Railway is
+unsupported and its combined container path has been removed. The
 code supports a separate Free testing cluster, but its provisioning and hosted
 isolation remain to be verified. The current workflow checks tests only; isolated
 staging and gated release are still goals. The Community Cloud MCP entrypoint is

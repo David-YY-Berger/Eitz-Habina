@@ -13,18 +13,15 @@ DEPLOYMENT_SETUP_KEY = "DEPLOYMENT_SETUP"
 class DeploymentSetup(str, Enum):
     STREAMLIT_PROD = "streamlit_prod"
     STREAMLIT_TESTING = "streamlit_testing"
-    RAILWAY_PROD = "railway_prod"
 
 
 DEPLOYMENT_URLS: dict[DeploymentSetup, str] = {
     DeploymentSetup.STREAMLIT_PROD: "https://eitz-habina.streamlit.app/",
     DeploymentSetup.STREAMLIT_TESTING: "https://eitz-habina-testing.streamlit.app/",
-    DeploymentSetup.RAILWAY_PROD: "https://eitz-habina-prod.up.railway.app/",
 }
 MCP_URLS: dict[DeploymentSetup, str] = {
     DeploymentSetup.STREAMLIT_PROD: "https://eitz-habina-mcp.streamlit.app/",
     DeploymentSetup.STREAMLIT_TESTING: "https://eitz-habina-mcp-testing.streamlit.app/",
-    DeploymentSetup.RAILWAY_PROD: "https://eitz-habina-prod.up.railway.app/mcp",
 }
 
 
