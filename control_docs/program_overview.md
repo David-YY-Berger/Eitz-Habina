@@ -1,6 +1,6 @@
-# ChatBlatt — Program Overview
+# Eitz-Habina — Program Overview
 
-ChatBlatt (also presented as Eitz Habina) has two connected parts:
+Eitz-Habina has two connected parts:
 
 1. An **offline data pipeline** that turns Sefaria passages into a curated, searchable
    graph of entities and relationships.
@@ -8,7 +8,7 @@ ChatBlatt (also presented as Eitz Habina) has two connected parts:
    entities and relationships, and expose selected research tools to MCP clients.
 
 The main code is in this repository. Large generated pipeline outputs, review files, and
-backups live in the sibling `ChatBlatt_data_files` directory; see
+backups live in the sibling `Eitz-Habina_data_files` directory; see
 [`conventions/paths.md`](conventions/paths.md).
 
 ## System at a glance
@@ -142,7 +142,7 @@ MCP use its reader credentials. The code supports a separate test cluster, but i
 isolated until the owner configures and verifies it. Check
 [`conventions/safety_and_testing.md`](conventions/safety_and_testing.md) before running
 database-writing code. Pipeline JSON/TXT output, merge-review files, and database backups
-are kept in `ChatBlatt_data_files`, not alongside the application code.
+are kept in `Eitz-Habina_data_files`, not alongside the application code.
 
 ## Suggested reading path
 

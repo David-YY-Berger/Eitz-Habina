@@ -1,8 +1,8 @@
-# ChatBlatt
+# Eitz-Habina
 
 ### Explore Torah sources through search and a knowledge graph
 
-ChatBlatt is an open-source research project, presented in the app as **Eitz Habinah**. It organizes Torah sources into passages and connects people, places, and other entities through relationships found in those passages.
+Eitz-Habina is an open-source research project for Torah sources. It organizes passages and connects people, places, and other entities through relationships found in those passages.
 
 [Explore the app](https://eitz-habina-prod.up.railway.app/) · [Developer documentation](control_docs/README.md)
 

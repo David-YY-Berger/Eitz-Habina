@@ -86,7 +86,7 @@ separate from these operational measurements.
 
 ## Eitz Habina context for a standalone podcast
 
-Eitz Habina, also called ChatBlatt, is a Torah-source research website. It offers
+Eitz-Habina is a Torah-source research website. It offers
 Hebrew and English passage searches, searches for entities and numbers, and
 relationship/tree views linked to supporting passages. An offline pipeline retrieves
 Sefaria passages and uses language-model-assisted extraction, validation and review

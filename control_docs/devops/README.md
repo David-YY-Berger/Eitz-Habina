@@ -1,4 +1,4 @@
-# DevOps learning roadmap for ChatBlatt
+# DevOps learning roadmap for Eitz-Habina
 
 This is a **learning roadmap, not a claim of provisioned infrastructure**. Pick individual modules or follow
 the suggested path; you do not need Kubernetes, AWS, or a pipeline redesign to make the
@@ -47,7 +47,7 @@ A module marked as dependent on another can still be read independently.
 
 ## Current starting point
 
-- **What Eitz Habina does:** Eitz Habina, also called ChatBlatt, is a research app
+- **What Eitz-Habina does:** Eitz-Habina is a research app
   for exploring Torah sources. It presents passages in English and Hebrew and lets
   people search for sources, people, places, numbers, and relationships. Tree
   views help users explore connections between entities and follow them back to

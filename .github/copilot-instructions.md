@@ -1,4 +1,4 @@
-# Copilot Instructions — ChatBlatt
+# Copilot Instructions — Eitz-Habina
 
 ## Always consult the control docs first
 

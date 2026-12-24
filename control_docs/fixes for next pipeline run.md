@@ -53,7 +53,7 @@ whitespace. Numbers with value 0 or 1 are still dropped as before.
 Relationships to filtered entities are skipped during population.
 
 **Current database:** after backing up the Graphs database and stopping graph
-population, run from `C:\ChatBlatt`:
+population, run from `C:\Eitz-Habina`:
 
 ```powershell
 .\venv\Scripts\python.exe -m backend_pipeline.data_pipeline.one_time_scripts.clean_folio_page_numbers

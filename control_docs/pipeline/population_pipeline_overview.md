@@ -60,7 +60,7 @@ python -m backend_pipeline.data_pipeline.one_time_scripts.display_db.comparison_
 python -m backend_pipeline.data_pipeline.one_time_scripts.display_db.descendant_relationships
 ```
 
-They write Markdown to the sibling `ChatBlatt_data_files/real_data/display_db/` directory;
+They write Markdown to the sibling `Eitz-Habina_data_files/real_data/display_db/` directory;
 `--output-dir` changes the destination. Running a script overwrites its own report files.
 Comparison reports include both directions of `comparedTo`, `contrastedWith`, and `AliasOf`,
 grouped by entity type and ranked by relationship-record count. The descendant reports rank
@@ -133,7 +133,7 @@ every source beyond that in the book.
 ### Output directories (`Paths.get_entity_rel_graph_output_dir` / `get_entity_enrichment_output_dir`)
 
 Both populators' phase 1/2 JSON+TXT output lives under a single central root,
-`Paths.REAL_DATA_DIR` (a sibling folder to the repo, `ChatBlatt_data_files/real_data`, not
+`Paths.REAL_DATA_DIR` (a sibling folder to the repo, `Eitz-Habina_data_files/real_data`, not
 under version control) — **one book, one subfolder**
 (`.../entity_rels/<book>` / `.../enrichment/<book>`, lowercased `Book.database_name`), via
 `Paths.get_entity_rel_graph_output_dir(book_database_name)` /

@@ -61,7 +61,7 @@ missing, report the result as an orchestration-only demo.
 
 ## Eitz Habina context for a standalone podcast
 
-Eitz Habina, also called ChatBlatt, is a Torah-source research app where visitors
+Eitz-Habina is a Torah-source research app where visitors
 search Hebrew and English passages, explore people, places, numbers and
 relationships, and follow tree views back to supporting sources. An offline pipeline
 retrieves Sefaria passages and uses language-model-assisted extraction, validation

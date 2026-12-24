@@ -41,7 +41,8 @@ AMBIGUOUS_BAVLI_CHARACTERS_JSON = os.path.join(
 # data lives is a one-line edit here instead of hunting down hardcoded paths in each script.
 # Sibling folder to the repo (not under version control) - distinct from TESTS_DIR above, which
 # is for throwaway/debug output (e.g. get_examples_src_contents runs), not real population runs.
-REAL_DATA_DIR = os.path.join(os.path.dirname(PROJECT_ROOT_DIR), "ChatBlatt_data_files", "real_data")
+DATA_FILES_DIR = os.path.join(os.path.dirname(PROJECT_ROOT_DIR), "Eitz-Habina_data_files")
+REAL_DATA_DIR = os.path.join(DATA_FILES_DIR, "real_data")
 ENTITY_REL_GRAPH_REAL_DATA_DIR = os.path.join(REAL_DATA_DIR, "entity_rels")
 ENTITY_ENRICHMENT_REAL_DATA_DIR = os.path.join(REAL_DATA_DIR, "enrichment")
 
@@ -53,7 +54,7 @@ MERGE_CSV_DIR = os.path.join(
 )
 MERGE_REVIEW_DIR = os.path.join(os.path.dirname(REAL_DATA_DIR), "merge_review")
 
-DB_BACKUPS_DIR = os.path.join(os.path.dirname(PROJECT_ROOT_DIR), "ChatBlatt_data_files", "backups")
+DB_BACKUPS_DIR = os.path.join(DATA_FILES_DIR, "backups")
 
 
 def get_db_backup_dir(stamp: str) -> str:

@@ -1,6 +1,6 @@
 # Entity relationship validation scripts
 
-Run these read-only checks from the `ChatBlatt` project root. They inspect the
+Run these read-only checks from the `Eitz-Habina` project root. They inspect the
 production graph database and do not modify it.
 
 | Script | Checks | Run |

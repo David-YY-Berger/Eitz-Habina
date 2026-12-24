@@ -78,7 +78,7 @@ partial rather than claiming end-to-end success.
 
 ## Eitz Habina context for a standalone podcast
 
-Eitz Habina, also called ChatBlatt, helps people research Torah sources through
+Eitz-Habina helps people research Torah sources through
 Hebrew and English passage search, entity and number searches, and relationship
 trees that link back to supporting sources. An offline pipeline gets passages from
 Sefaria and uses language-model-assisted extraction, validation and review to

@@ -2,7 +2,7 @@
 
 Step-by-step runbook for merging duplicate **Person** entities via human-reviewed files.
 Design details / internals: `merge_entities.md`. Paths come from `backend/common/Paths.py`
-(`MERGE_REVIEW_DIR` = `ChatBlatt_data_files/merge_review/`).
+(`MERGE_REVIEW_DIR` = `Eitz-Habina_data_files/merge_review/`).
 
 > The apply step writes to the selected DB; a test cluster is not isolated until verified. Take a backup first
 > (`Paths.DB_BACKUPS_DIR`) and read `conventions/safety_and_testing.md`. Identify and

@@ -206,7 +206,7 @@ collections, indexes and both GridFS buckets; other databases are untouched. It 
 collection counts, index definitions and views against the source after a copy. These
 checks do not prove document contents or searches are correct.
 
-Backups live in `Paths.DB_BACKUPS_DIR` (`ChatBlatt_data_files/backups`): one gzip archive
+Backups live in `Paths.DB_BACKUPS_DIR` (`Eitz-Habina_data_files/backups`): one gzip archive
 per database, a SHA-256 manifest and a README. A completed manifest distinguishes an
 absent database from a failed dump. Restore accepts these archives or the older
 mongodump directory layout; it validates archives, previews with `mongorestore --dryRun`,
