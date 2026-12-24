@@ -25,7 +25,7 @@ try:
     BASE_URL = get_deployment_url()
 except ValueError:
     # Tools that import paths without a deployment (e.g. pipeline scripts) get the public site URL.
-    BASE_URL = DEPLOYMENT_URLS[DeploymentSetup.STREAMLIT_PROD]
+    BASE_URL = DEPLOYMENT_URLS[DeploymentSetup.RENDER_PROD]
 PARAM_ADMIN = "admin"
 PARAM_NAVIGATION_ORIGIN = "via"
 PARAM_LANG = "lang"                   # "en" | "he"; carried on every URL

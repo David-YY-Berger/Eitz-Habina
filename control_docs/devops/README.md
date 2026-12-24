@@ -25,13 +25,11 @@ A module marked as dependent on another can still be read independently.
 
 ## Agreed direction
 
-- Keep the public app on Streamlit Community Cloud. Railway is unsupported: its
-  deployment selection, URLs, and combined Docker/nginx path have been removed.
-- The website remains on Streamlit Community Cloud and uses `streamlit_app.py`.
-  `render.yaml` defines separate production and testing MCP web services on Render;
-  their current `onrender.com` URLs are placeholders until the services are created
-  and their assigned endpoints verified. The MCP setup page displays those configured
-  URLs.
+- Host the production and testing websites and MCP servers on Render. The root
+  `render.yaml` Blueprint defines all four Python web services and their environment
+  boundaries; the MCP setup page displays the configured MCP URL.
+- The websites use `streamlit_app.py`; MCP services use `mcp_render.app:app`.
+  Their public Render URLs are maintained in `system_common/DeploymentSetup.py`.
 - Use a separate Atlas Free project and cluster for testing. The code supports this,
   but until its target, permissions and app configuration are verified, the
   current testing site remains **not isolated**; never substitute production.
@@ -64,15 +62,16 @@ A module marked as dependent on another can still be read independently.
   deployment**, not three independent servers. `Faiss` contains both FAISS and BM25
   GridFS data. Current source data is Tanach and Babylonian Talmud; later additions
   change capacity, compatibility, and search testing requirements.
-- A Streamlit testing site exists and suppresses analytics. A separate Free cluster
+- A Render testing site exists and suppresses analytics. A separate Free cluster
   must be provisioned and verified before it is data-isolated; a different
   hostname or `admin=true` is not database isolation or access control.
 - `DBFactory` selects `DB_URI` or `TEST_DB_URI` using the required deployment setting;
   app calls use the historically named `get_prod_db_mongo()` and a process-wide
   `DBapiMongoDB` singleton. Restart processes after changing targets.
-- No Dockerfile or Compose configuration is checked in. The repository has a Render
-  Blueprint for two MCP web services; the website remains on Streamlit Community Cloud.
-  The Render URL placeholders and service/resource fit still require owner verification.
+- No Dockerfile or Compose configuration is checked in. The Render Blueprint defines
+  two Streamlit websites and two MCP services, all using the root `requirements.txt`.
+  Their configured public URLs are in `system_common/DeploymentSetup.py`; Render,
+  database access and resource fit still require owner verification.
 - Repository changes do not stop, delete, or verify external provider services.
   Confirm remote deployment and credential status directly with each provider.
 - A public `/system_monitor` page shows host health, MCP reachability and the last
@@ -99,9 +98,9 @@ unchanged free terms for years. Read the current terms before signing up, instal
 or deploying. Stop if a step requires a paid account, a trial, or a potentially
 chargeable resource; use the local or paper alternative instead. In particular:
 
-- Streamlit Community Cloud, Render Free and Atlas Free are possible $0 hosting
-  components, **not guarantees** that the growing dataset or workload fits, or that
-  the app is always available. Render cautions against Free for production and may
+- Render Free and Atlas Free are possible $0 hosting components, **not guarantees**
+  that the growing dataset or workload fits, or that the app is always available.
+  Render cautions against Free for production and may
   spin services down or suspend them; Atlas currently advertises 512 MB per free
   cluster. Measure actual usage and provider-enforced limits rather than assuming fit.
 - GitHub Actions standard hosted runners are free for public repositories; private

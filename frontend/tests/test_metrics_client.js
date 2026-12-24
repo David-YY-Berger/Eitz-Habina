@@ -91,12 +91,12 @@ test("stored and conflicting admin values fail closed", () => {
 });
 
 test("testing site is excluded even when admin=false and it is configured as base URL", () => {
-  const app = client("https://eitz-habina-testing.streamlit.app/?admin=false");
+  const app = client("https://eitz-habina-testing.onrender.com/?admin=false");
   app.render([{id: "1", name: "app_search", search_type: "source"}]);
   assert.equal(app.tags.length, 0);
   assert.equal(app.calls().filter(call => call[0] === "event").length, 0);
 
-  const misconfigured = client("https://eitz-habina-testing.streamlit.app/");
+  const misconfigured = client("https://eitz-habina-testing.onrender.com/");
   misconfigured.render([{id: "2", name: "app_search"}]);
   assert.equal(misconfigured.tags.length, 0);
   assert.equal(misconfigured.calls().filter(call => call[0] === "event").length, 0);

@@ -72,28 +72,28 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(len(keys), 2 * len(DeploymentSetup))
 
     def test_setup_specific_url_wins_over_shared_url(self):
-        env = {"REDIS_URL": "redis://shared", "REDIS_URL_STREAMLIT_TESTING": "redis://own"}
+        env = {"REDIS_URL": "redis://shared", "REDIS_URL_RENDER_TESTING": "redis://own"}
         with patch.dict(os.environ, env, clear=True), patch.object(config, "_secret", return_value=None):
-            self.assertEqual(config.redis_url(DeploymentSetup.STREAMLIT_TESTING), "redis://own")
-            self.assertEqual(config.redis_url(DeploymentSetup.STREAMLIT_PROD), "redis://shared")
+            self.assertEqual(config.redis_url(DeploymentSetup.RENDER_TESTING), "redis://own")
+            self.assertEqual(config.redis_url(DeploymentSetup.RENDER_PROD), "redis://shared")
 
     def test_upstash_rest_credentials_are_loaded_with_setup_specific_pair_precedence(self):
         env = {
             "UPSTASH_REDIS_REST_URL": "https://shared.upstash.io/",
             "UPSTASH_REDIS_REST_TOKEN": "shared-token",
-            "UPSTASH_REDIS_REST_URL_STREAMLIT_TESTING": "https://test.upstash.io/",
-            "UPSTASH_REDIS_REST_TOKEN_STREAMLIT_TESTING": "test-token",
+            "UPSTASH_REDIS_REST_URL_RENDER_TESTING": "https://test.upstash.io/",
+            "UPSTASH_REDIS_REST_TOKEN_RENDER_TESTING": "test-token",
         }
         with patch.dict(os.environ, env, clear=True), patch.object(config, "_secret", return_value=None):
-            testing = config.redis_config(DeploymentSetup.STREAMLIT_TESTING)
-            production = config.redis_config(DeploymentSetup.STREAMLIT_PROD)
+            testing = config.redis_config(DeploymentSetup.RENDER_TESTING)
+            production = config.redis_config(DeploymentSetup.RENDER_PROD)
         self.assertEqual((testing.rest_url, testing.rest_token), ("https://test.upstash.io", "test-token"))
         self.assertEqual((production.rest_url, production.rest_token), ("https://shared.upstash.io", "shared-token"))
 
     def test_incomplete_upstash_credentials_fail_closed(self):
         env = {"UPSTASH_REDIS_REST_URL": "https://shared.upstash.io"}
         with patch.dict(os.environ, env, clear=True), patch.object(config, "_secret", return_value=None):
-            result = config.redis_config(DeploymentSetup.STREAMLIT_TESTING)
+            result = config.redis_config(DeploymentSetup.RENDER_TESTING)
         self.assertFalse(result.configured)
         self.assertIn("UPSTASH_REDIS_REST_TOKEN", result.error)
 
@@ -110,19 +110,19 @@ class UpstashRestClientTests(unittest.TestCase):
         response = Mock()
         response.json.return_value = [{"result": 1}, {"result": "OK"}]
         with patch("backend.monitoring.store.requests.post", return_value=response) as post:
-            store = RedisCappedListStore(client, "eitz:streamlit_testing:actions", 30)
+            store = RedisCappedListStore(client, "eitz:render_testing:actions", 30)
             store.push('{"event":"test"}')
         self.assertEqual(post.call_args.args[0], "https://db.upstash.io/multi-exec")
         self.assertEqual(post.call_args.kwargs["headers"], {"Authorization": "Bearer secret-token"})
         self.assertEqual(post.call_args.kwargs["json"], [
-            ["LPUSH", "eitz:streamlit_testing:actions", '{"event":"test"}'],
-            ["LTRIM", "eitz:streamlit_testing:actions", 0, 29],
+            ["LPUSH", "eitz:render_testing:actions", '{"event":"test"}'],
+            ["LTRIM", "eitz:render_testing:actions", 0, 29],
         ])
 
     def test_shared_credentials_do_not_allow_cross_setup_audit_keys(self):
         connection = RedisConnection(config.RedisConfig(rest_url="https://db.upstash.io", rest_token="token"))
-        log = AuditLog(ActionEvent, connection, config.actions_key(DeploymentSetup.STREAMLIT_PROD), 30)
-        with patch.dict(os.environ, {"DEPLOYMENT_SETUP": "streamlit_testing"}, clear=True), \
+        log = AuditLog(ActionEvent, connection, config.actions_key(DeploymentSetup.RENDER_PROD), 30)
+        with patch.dict(os.environ, {"DEPLOYMENT_SETUP": "render_testing"}, clear=True), \
              patch.object(config, "_secret", return_value=None):
             with self.assertRaisesRegex(RuntimeError, "outside the active deployment namespace"):
                 log._store()

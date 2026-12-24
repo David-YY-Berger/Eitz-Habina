@@ -11,17 +11,17 @@ DEPLOYMENT_SETUP_KEY = "DEPLOYMENT_SETUP"
 
 
 class DeploymentSetup(str, Enum):
-    STREAMLIT_PROD = "streamlit_prod"
-    STREAMLIT_TESTING = "streamlit_testing"
+    RENDER_PROD = "render_prod"
+    RENDER_TESTING = "render_testing"
 
 
 DEPLOYMENT_URLS: dict[DeploymentSetup, str] = {
-    DeploymentSetup.STREAMLIT_PROD: "https://eitz-habina.streamlit.app/",
-    DeploymentSetup.STREAMLIT_TESTING: "https://eitz-habina-testing.streamlit.app/",
+    DeploymentSetup.RENDER_PROD: "https://eitz-habina.onrender.com/",
+    DeploymentSetup.RENDER_TESTING: "https://eitz-habina-testing.onrender.com/",
 }
 MCP_URLS: dict[DeploymentSetup, str] = {
-    DeploymentSetup.STREAMLIT_PROD: "https://eitz-habina-mcp.onrender.com/",
-    DeploymentSetup.STREAMLIT_TESTING: "https://eitz-habina-mcp-testing.onrender.com/",
+    DeploymentSetup.RENDER_PROD: "https://eitz-habina-prod-mcp.onrender.com/",
+    DeploymentSetup.RENDER_TESTING: "https://eitz-habina-testing-mcp.onrender.com/",
 }
 
 
@@ -58,4 +58,4 @@ def get_mcp_hostname() -> str:
 
 
 def is_testing_setup() -> bool:
-    return get_deployment_setup() is DeploymentSetup.STREAMLIT_TESTING
+    return get_deployment_setup() is DeploymentSetup.RENDER_TESTING

@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      DEPLOYMENT_SETUP: streamlit_testing
+      DEPLOYMENT_SETUP: render_testing
       EITZ_DB_READ_ONLY: "true"
       GA4_API_SECRET: ""
     steps:

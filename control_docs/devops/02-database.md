@@ -30,7 +30,7 @@ the workloads or their shared capacity.
    Review your existing production reader and writer separately; do not modify them
    without checking the impact on existing services.
 3. In **Network Access**, add the operator computer's current public IP to both projects
-   for copy/restore, preferably temporarily. Add only the necessary Streamlit
+   for copy/restore, preferably temporarily. Add only verified Render
    outbound IP ranges when available. Atlas uses a project-wide access list; home IPs
    can change. If a hosted provider cannot supply a stable restricted range, evaluate
    the risk before allowing `0.0.0.0/0`; it allows connections from anywhere and is not
@@ -40,16 +40,14 @@ the workloads or their shared capacity.
    against `admin`: the code adds `authSource=admin` when absent and rejects a different
    authentication database. Keep hosts, passwords and API keys out of Git, logs and chat.
    Confirm the production and test hosts differ.
-5. In each Streamlit website app's **Settings → Secrets**, add its settings as root-level TOML
-   strings. Set `DEPLOYMENT_SETUP="streamlit_prod"` on production and
-   `DEPLOYMENT_SETUP="streamlit_testing"` on testing. Set only that environment's URI
-   and reader credentials from the table below, and `EITZ_DB_READ_ONLY="true"`. Do not
-   put writer or production credentials on the testing website. Preserve other existing
-   app secrets. For the Render MCP services,
-   set the matching reader credentials privately in each service's Render environment;
-   never add them to `render.yaml`.
-   The site and MCP URLs are derived from `DEPLOYMENT_SETUP`. See [Streamlit secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management)
-   and [MCP deployment](../app/mcp.md) for Render configuration.
+5. In Render, set the production reader credentials on both production services and the
+   test reader credentials on both testing services. The `render.yaml` Blueprint sets
+   each service's `DEPLOYMENT_SETUP` and `EITZ_DB_READ_ONLY=true`; its `sync: false`
+   entries prompt for DB values privately in Render. Do not put writer or production
+   credentials on either testing service, and never commit credentials to `render.yaml`.
+   Website and MCP URLs are derived from `DEPLOYMENT_SETUP`. See [Render environment
+   variables](https://render.com/docs/configure-environment-variables) and
+   [MCP deployment](../app/mcp.md).
 6. On the operator machine, securely set the relevant variables for both clusters
    before a copy; set `DEPLOYMENT_SETUP` for ordinary scripts. Confirm each URI and
    username belong to the intended project. Restart processes after changing targets,
@@ -117,20 +115,20 @@ website or in committed configuration:
 The transfer tool checks the destination's authenticated `atlasAdmin` role before any
 replacement. [MongoDB documents the requirement](https://www.mongodb.com/docs/database-tools/mongorestore/mongorestore-behavior-access-usage/#required-access).
 
-For example, the **production** Streamlit Secrets box needs only:
+For example, each **production** Render service needs these environment values:
 
 ```toml
-DEPLOYMENT_SETUP = "streamlit_prod"
+DEPLOYMENT_SETUP = "render_prod"
 DB_URI = "mongodb+srv://<production-cluster-host>/?retryWrites=true&w=majority"
 DB_READ_ONLY_USERNAME = "<production-reader>"
 DB_READ_ONLY_PASSWORD = "<production-reader-password>"
 EITZ_DB_READ_ONLY = "true"
 ```
 
-The **testing** Streamlit Secrets box instead needs:
+Each **testing** Render service instead needs:
 
 ```toml
-DEPLOYMENT_SETUP = "streamlit_testing"
+DEPLOYMENT_SETUP = "render_testing"
 TEST_DB_URI = "mongodb+srv://<testing-cluster-host>/?retryWrites=true&w=majority"
 TEST_DB_READ_ONLY_USERNAME = "<testing-reader>"
 TEST_DB_READ_ONLY_PASSWORD = "<testing-reader-password>"
@@ -145,7 +143,7 @@ preview configure both URIs and both readers; to apply it, configure the product
 and temporarily put the test restore admin in the test writer variables. For
 test-to-production, use the test reader and the temporary production restore admin.
 
-`streamlit_prod` selects production; `streamlit_testing` selects test. Missing/invalid
+`render_prod` selects production; `render_testing` selects test. Missing/invalid
 deployment or required selected-target settings fail explicitly. `railway_prod` is no
 longer a supported deployment setting.
 Unrelated environment secrets are not required. `EITZ_DB_READ_ONLY=true`, missing or
@@ -176,7 +174,7 @@ python -m backend_pipeline.data_pipeline.backup_scripts.BackupDB
 python -m backend_pipeline.data_pipeline.backup_scripts.TransferDB copy --source prod --destination test
 
 # Only after reviewing targets, capacity, backups and stopped writers:
-$env:DEPLOYMENT_SETUP = "streamlit_testing"
+$env:DEPLOYMENT_SETUP = "render_testing"
 $env:TEST_DB_USERNAME = Read-Host "Temporary TEST Atlas admin username"
 $secret = Read-Host "Temporary TEST Atlas admin password" -AsSecureString
 $buffer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secret)

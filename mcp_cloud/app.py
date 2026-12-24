@@ -1,4 +1,4 @@
-"""Community Cloud entrypoint for the research MCP and its information page."""
+"""Legacy Streamlit entrypoint; Render deploys the MCP through mcp_render.app."""
 
 import asyncio
 import os

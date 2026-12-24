@@ -15,7 +15,7 @@ from starlette.testclient import TestClient
 from mcp_render.app import app
 
 assert os.environ["EITZ_DB_READ_ONLY"] == "true"
-with TestClient(app, base_url="http://eitz-habina-mcp-testing.onrender.com") as client:
+with TestClient(app, base_url="http://eitz-habina-testing-mcp.onrender.com") as client:
     health = client.get("/health")
     assert health.status_code == 200, health.text
     assert health.json()["status"] == "ok"
@@ -36,7 +36,7 @@ with TestClient(app, base_url="http://eitz-habina-mcp-testing.onrender.com") as 
 """
         env = os.environ.copy()
         env.update({
-            "DEPLOYMENT_SETUP": "streamlit_testing",
+            "DEPLOYMENT_SETUP": "render_testing",
             "EITZ_DB_READ_ONLY": "false",
             "GA4_API_SECRET": "",
         })

@@ -17,8 +17,8 @@ from backend_pipeline.data_pipeline.backup_scripts.BackupDB import archive_hash
 class DatabaseConfigurationTests(unittest.TestCase):
     def test_selected_environment_needs_only_its_reader_settings(self):
         for setup, target, prefix in (
-            ("streamlit_prod", "prod", "DB"),
-            ("streamlit_testing", "test", "TEST_DB"),
+            ("render_prod", "prod", "DB"),
+            ("render_testing", "test", "TEST_DB"),
         ):
             settings = {
                 "DEPLOYMENT_SETUP": setup,
@@ -32,7 +32,10 @@ class DatabaseConfigurationTests(unittest.TestCase):
                 self.assertIn("authSource=admin", uri)
 
     def test_missing_and_invalid_deployment_never_selects_production(self):
-        for setup in (None, "", "testing", "null", "railway_prod"):
+        for setup in (
+            None, "", "testing", "null", "railway_prod",
+            "streamlit_prod", "streamlit_testing",
+        ):
             with self.subTest(setup=setup), \
                  patch("backend.db.DBFactory.get_secret", return_value=setup), \
                  self.assertRaisesRegex(ValueError, "DEPLOYMENT_SETUP"):
@@ -46,7 +49,7 @@ class DatabaseConfigurationTests(unittest.TestCase):
             DBFactory.get_mongo_uri("prod")
 
     def test_missing_selected_settings_fail_without_using_other_target(self):
-        settings = {"DEPLOYMENT_SETUP": "streamlit_testing",
+        settings = {"DEPLOYMENT_SETUP": "render_testing",
                     "DB_URI": "mongodb+srv://prod.example.invalid/",
                     "DB_READ_ONLY_USERNAME": "reader", "DB_READ_ONLY_PASSWORD": "password"}
         with patch("backend.db.DBFactory.get_secret", side_effect=settings.get), \

@@ -72,9 +72,8 @@ The website is a Python Streamlit process with backend logic in the same app.
 MongoDB's `Sources` stores passages, `Graphs` stores entities, relationships and
 passage metadata, and `Faiss` stores FAISS semantic and BM25 keyword indexes.
 The current corpus is Tanach and Babylonian Talmud, with Talmud Yerushalmi,
-Midrash and Mishna planned. The user intends to keep the Streamlit-hosted website
-and use Render for MCP. Railway is unsupported and its combined Docker return path
-has been removed. The MCP entrypoint is locally tested but needs hosted verification; MCP is not
+Midrash and Mishna planned. The production and testing website and MCP services run
+on Render. The MCP entrypoint is locally tested but needs hosted verification; MCP is not
 required for the local Kubernetes exercise. Kubernetes, an isolated fixture
 database, and a Kubernetes-based production deployment are not currently in place;
 this module proposes a local learning lab only.

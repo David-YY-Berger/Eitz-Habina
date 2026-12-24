@@ -26,7 +26,7 @@ def source(key, rels, en="English summary", heb="תקציר"):
     return SourceMetadata(key=key, rel_keys=set(rels), summary_en=en, summary_heb=heb)
 
 
-@patch.dict("os.environ", {"DEPLOYMENT_SETUP": "streamlit_prod"})
+@patch.dict("os.environ", {"DEPLOYMENT_SETUP": "render_prod"})
 @patch("backend.monitoring.audit.get_action_log", new=MagicMock())
 class PlacesVisitedTests(unittest.TestCase):
     def setUp(self):

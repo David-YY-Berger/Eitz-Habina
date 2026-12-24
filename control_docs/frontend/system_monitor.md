@@ -4,7 +4,7 @@ A public, read-only operations dashboard inside the regular Streamlit app. It sh
 health of the web app, the MCP server and Redis, plus the audit of recent UI actions and MCP
 tool calls. It is **not** linked from any menu; open `{site}/system_monitor` directly.
 
-Runs on the supported deployment setups: `streamlit_prod` and `streamlit_testing`.
+Runs on the supported deployment setups: `render_prod` and `render_testing`.
 
 ## What the page shows
 
@@ -57,7 +57,7 @@ Redis (Upstash REST API or Redis protocol URL) is used only for these two capped
 | `eitz:{DEPLOYMENT_SETUP}:actions` | 30 |
 | `eitz:{DEPLOYMENT_SETUP}:mcp_calls` | 100 |
 
-`{DEPLOYMENT_SETUP}` is `streamlit_prod` or `streamlit_testing`, so their audit
+`{DEPLOYMENT_SETUP}` is `render_prod` or `render_testing`, so their audit
 lists never mix even when they share one free Redis database.
 
 ### Configuration
@@ -70,8 +70,8 @@ lists never mix even when they share one free Redis database.
 | `REDIS_URL_<SETUP>` | Optional setup-specific legacy Redis URL; takes precedence over the shared URL |
 | `MCP_HEALTH_URL` | Optional override of the probed MCP health URL |
 
-Set them as Streamlit Cloud secrets for each website deployment and as environment
-variables on each Render MCP service, because both write audit events.
+Set them as environment variables on each of the four Render services, because both
+websites and MCP servers write audit events.
 Never commit them. For the shared Upstash database, configure
 `DEPLOYMENT_SETUP` correctly on each app. The monitor code restricts its audit reads and
 writes to that setup's `eitz:<setup>:` key namespace. This is **logical separation only**:
@@ -86,9 +86,8 @@ silently (one warning is logged), and the monitor shows "Redis not configured/un
 
 1. Create a Redis database at Upstash.
 2. Copy its HTTPS REST URL and write-capable token.
-3. Add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` to the Streamlit
-   prod/testing website and MCP app secrets, and to Render's environment if the
-   MCP service is hosted there.
+3. Add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` to each Render
+   production/testing website and MCP service environment.
 4. Open `/system_monitor` on each deployment and check Redis shows "connected" and the
    key prefix of that setup.
 

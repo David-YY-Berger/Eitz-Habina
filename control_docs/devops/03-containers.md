@@ -17,13 +17,10 @@ contents help reproduce a deployment.
 
 ## Current deployment boundary
 
-There is no checked-in Dockerfile, Compose file, or container entrypoint. Streamlit
-Community Cloud runs `streamlit_app.py` for the website. `render.yaml` configures
-two native Python web services for the MCP; they run `mcp_render.app:app` directly
-and do not build a Docker image. Their proposed public URLs remain placeholders until
-the services are created and verified. Railway is unsupported;
-its combined Docker/nginx deployment path has been removed and must not be treated
-as a restorable configuration.
+There is no checked-in Dockerfile, Compose file, or container entrypoint.
+`render.yaml` configures four native Python web services: two Streamlit websites
+using `streamlit_app.py` and two MCP services using `mcp_render.app:app`. Render
+builds them from `requirements.txt`; they do not build a Docker image.
 
 The application requirements include `sentence-transformers`, FAISS and other
 substantial dependencies, so any future container build would need measured build
@@ -82,9 +79,7 @@ The online app is Python and Streamlit, with backend logic in the same applicati
 process. MongoDB stores passages in `Sources`, entities and relationships in
 `Graphs`, and FAISS semantic and BM25 keyword search indexes in `Faiss`. Tanach and
 Babylonian Talmud are currently populated; Talmud Yerushalmi, Midrash and Mishna
-are planned. The user intends to keep the Streamlit-hosted site and use Render for
-MCP. Railway is unsupported and its combined Docker deployment path has been
-removed. Community Cloud runs separate website and MCP entrypoints; the MCP
-entrypoint has local tests but its hosted deployment remains to be verified. A local
+are planned. The production and testing website and MCP services run on Render.
+The MCP entrypoint has local tests but its hosted deployment remains to be verified. A local
 fixture-backed container setup described above is a learning goal, not an already
 isolated test environment.

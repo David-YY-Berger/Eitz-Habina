@@ -19,7 +19,7 @@ the [Google Analytics setup checklist](google_analytics_setup.md).
   [deployment setups](../devops/01-environments.md#deployment-setups)). It controls
   generated links and the only origin on which the analytics component sends
   events. `EITZ_HABINA_BASE_URL` is no longer used.
-- Analytics is permanently disabled when `DEPLOYMENT_SETUP=streamlit_testing`,
+- Analytics is permanently disabled when `DEPLOYMENT_SETUP=render_testing`,
   even if `admin=false` is in the URL: the GA tag never loads and neither app
   events nor MCP tool events are sent. The shared UI shows a testing banner.
 - Set `GA4_MEASUREMENT_ID` to override the default ID. An invalid ID disables
@@ -49,7 +49,7 @@ the [Google Analytics setup checklist](google_analytics_setup.md).
 
 ## Admin opt-out
 
-Open `https://eitz-habina.streamlit.app/?admin=true` before starting an admin session.
+Open `https://eitz-habina.onrender.com/?admin=true` before starting an admin session.
 The app propagates `admin=true` or `admin=false` through its navigation, search
 URL rewrites, home link, and relationship-source links. The browser remembers
 the setting in **sessionStorage for this tab**, including a reload or a

@@ -21,7 +21,7 @@ def main() -> int:
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
 
-    os.environ["DEPLOYMENT_SETUP"] = "streamlit_testing"
+    os.environ["DEPLOYMENT_SETUP"] = "render_testing"
     os.environ["EITZ_DB_READ_ONLY"] = "true"
     os.environ["GA4_API_SECRET"] = ""
     for name in tuple(os.environ):

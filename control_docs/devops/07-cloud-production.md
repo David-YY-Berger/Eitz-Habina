@@ -23,12 +23,11 @@ constraint when changing how often the audit is written or read.
 
 ## Labs that don't require a cloud bill
 
-1. Draw the existing system: Streamlit hosting → TLS/network → MongoDB Atlas
-   (`Sources`, `Graphs`, `Faiss`); users access Streamlit directly. Mark the separate
-   MCP apps as unverified until deployed and tested. Mark secrets, read-only identities,
-   indexes, backups and trust boundaries. Community Cloud's documented outbound IPs
-   can change; design Atlas access rules accordingly without claiming IP allowlists
-   replace authentication.
+1. Draw the existing system: Render website and MCP services → TLS/network →
+   MongoDB Atlas (`Sources`, `Graphs`, `Faiss`). Mark the test and production
+   services, secrets, read-only identities, indexes, backups and trust boundaries.
+   Verify Render's current networking behavior before designing Atlas access rules;
+   an IP allowlist does not replace authentication.
 2. Map components to AWS and GCP service families on paper. Explain which components
    need a persistent home and which can be rebuilt. Estimate usage for an observed
    month: hours, GB stored, outbound GB, memory, requests, backups and monitoring.
@@ -53,7 +52,7 @@ constraint when changing how often the audit is written or read.
 
 | Option | Role and tradeoff | Cost status |
 |---|---|---|
-| Streamlit Community Cloud + Atlas Free | Small public app; easy operations, separate providers, resource/availability limits and a 512 MB advertised Atlas storage limit | $0 only while eligible and within current terms/limits; measure actual fit |
+| Render Free + Atlas Free | Small public app; easy operations, resource/availability limits and a 512 MB advertised Atlas storage limit | $0 only while eligible and within current terms/limits; measure actual fit |
 | Local app + local Mongo | Learning, development, restore drills; not always-on public hosting | Software $0; your own hardware, network and electricity |
 | Self-host on existing hardware | Possible public service only with networking, security, backups, uptime and power considerations | No hosting subscription, but not zero operating cost; don't expose a dev database |
 | Managed cloud compute/database | Potentially less infrastructure maintenance, but memory, disk, requests, network, backup and availability all matter | Often chargeable; price using measured requirements first |
@@ -86,7 +85,7 @@ resources. No paid resources need to exist.
 [GCP Free Tier and trial](https://cloud.google.com/free/docs/free-cloud-features);
 [GCP budgets](https://docs.cloud.google.com/billing/docs/how-to/budgets);
 [OpenTofu](https://opentofu.org/docs/intro/);
-[Streamlit network limits](https://docs.streamlit.io/deploy/streamlit-community-cloud/status).
+[Render web services](https://render.com/docs/web-services).
 
 ## Eitz Habina context for a standalone podcast
 
@@ -103,8 +102,8 @@ logical MongoDB databases: `Sources` for passages, `Graphs` for entities,
 relationships and passage metadata, and `Faiss` for FAISS semantic and BM25 keyword
 indexes. The current populated corpus is Tanach and Babylonian Talmud; Talmud
 Yerushalmi, Midrash and Mishna are planned. Their eventual size and traffic are
-unknown, so no free hosting fit is guaranteed. The public website remains on
-Streamlit Community Cloud and the repository includes a Render Blueprint for MCP.
-Railway is unsupported and its combined Docker path has been removed. The Render MCP
-entrypoint has focused tests but still needs hosted verification. AWS, GCP, OpenTofu and other hosting choices in this
+unknown, so no free hosting fit is guaranteed. The production and testing website
+and MCP services run on Render; the repository includes a Blueprint for all four.
+The Render MCP entrypoint has focused tests but still needs hosted verification.
+AWS, GCP, OpenTofu and other hosting choices in this
 module are learning or future options, not infrastructure already deployed.

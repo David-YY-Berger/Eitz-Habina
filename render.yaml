@@ -1,14 +1,14 @@
 services:
   - type: web
-    name: eitz-habina-mcp
+    name: eitz-habina
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn mcp_render.app:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /health
+    startCommand: python -m streamlit run streamlit_app.py --server.address 0.0.0.0 --server.port $PORT
+    healthCheckPath: /_stcore/health
     envVars:
       - key: DEPLOYMENT_SETUP
-        value: streamlit_prod
+        value: render_prod
       - key: EITZ_DB_READ_ONLY
         value: "true"
       - key: DB_URI
@@ -19,7 +19,26 @@ services:
         sync: false
 
   - type: web
-    name: eitz-habina-mcp-testing
+    name: eitz-habina-testing
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m streamlit run streamlit_app.py --server.address 0.0.0.0 --server.port $PORT
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: DEPLOYMENT_SETUP
+        value: render_testing
+      - key: EITZ_DB_READ_ONLY
+        value: "true"
+      - key: TEST_DB_URI
+        sync: false
+      - key: TEST_DB_READ_ONLY_USERNAME
+        sync: false
+      - key: TEST_DB_READ_ONLY_PASSWORD
+        sync: false
+
+  - type: web
+    name: eitz-habina-prod-mcp
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
@@ -27,7 +46,26 @@ services:
     healthCheckPath: /health
     envVars:
       - key: DEPLOYMENT_SETUP
-        value: streamlit_testing
+        value: render_prod
+      - key: EITZ_DB_READ_ONLY
+        value: "true"
+      - key: DB_URI
+        sync: false
+      - key: DB_READ_ONLY_USERNAME
+        sync: false
+      - key: DB_READ_ONLY_PASSWORD
+        sync: false
+
+  - type: web
+    name: eitz-habina-testing-mcp
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn mcp_render.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DEPLOYMENT_SETUP
+        value: render_testing
       - key: EITZ_DB_READ_ONLY
         value: "true"
       - key: TEST_DB_URI

@@ -17,11 +17,10 @@ gates and the difference between CI passing and real-user availability.
 ## Start with the repository as it is
 
 The repository has no deployment workflow. `.github/workflows/tests.yml` runs only the
-reviewed, isolated test suites; it does not publish or deploy. Keep production credentials
-out of CI and do not add population or live-database tests to the automatic allowlist.
-No provider-specific deployment path is checked in. Railway's deployment code and
-combined Docker/nginx path were removed; a future Render MCP deployment is not
-configured by this test workflow.
+reviewed, isolated test suites; it does not publish or deploy. `render.yaml` defines
+the four Render services, but deployment and promotion are not controlled by this test
+workflow. Keep production credentials out of CI and do not add population or
+live-database tests to the automatic allowlist.
 
 `python run_tests.py` runs the explicit Python test directories and Node's built-in tests
 for the browser metrics client. The runner selects the testing deployment, forces
@@ -54,9 +53,9 @@ destructive cases and are not run by this target.
 5. Learn the full CI/CD path, not just CI: build a traceable artifact, deploy the same
    checked commit to the isolated testing environment, run reviewed smoke checks, then
    promote to production only after a gate that demonstrably blocks failed checks.
-   If Streamlit Community Cloud's branch-based deployment cannot be gated by the
-   chosen free GitHub features, document and test the limitation before enabling
-   automatic production deployment; do not treat a green badge as a gate.
+   Verify how Render's branch and auto-deploy settings interact with the chosen
+   release gate before enabling automatic production deployment; do not treat a
+   green badge as a gate.
 6. The test workflow does not deploy. Document the tested commit, testing deployment,
    production gate, smoke checks and rollback before enabling any release automation.
 
@@ -93,12 +92,10 @@ to prepare metadata; the website reads the results. Metadata may contain errors.
 The Python Streamlit website calls backend code directly. MongoDB's `Sources` stores
 passages, `Graphs` stores entities, relationships and passage metadata, and `Faiss`
 stores semantic FAISS and keyword BM25 indexes. Tanach and Babylonian Talmud are
-populated today; Talmud Yerushalmi, Midrash and Mishna are planned. The user intends
-to keep the Streamlit website and learn a full CI/CD release path. No deployment
-workflow or provider-specific deployment configuration is checked in. Railway is
-unsupported and its combined container path has been removed. The
-code supports a separate Free testing cluster, but its provisioning and hosted
-isolation remain to be verified. The current workflow checks tests only; isolated
-staging and gated release are still goals. The Community Cloud MCP entrypoint is
-locally tested but still needs hosted verification. Avoid accidentally running
+populated today; Talmud Yerushalmi, Midrash and Mishna are planned. The production
+and testing website and MCP services are configured in `render.yaml`. No deployment
+workflow is checked in. The code supports a separate Free testing cluster, but its
+provisioning and hosted isolation remain to be verified. The current workflow checks
+tests only; isolated staging and gated release are still goals. The Render MCP
+entrypoint is locally tested but still needs hosted verification. Avoid accidentally running
 population tests that write real data.

@@ -146,9 +146,9 @@ test("fails closed for conflicting admin query values", () => {
 });
 
 test("does not send analytics from the testing deployment", () => {
-  const harness = createHarness("https://eitz-habina-testing.streamlit.app/");
+  const harness = createHarness("https://eitz-habina-testing.onrender.com/");
   harness.render(args([], {
-    base_url: "https://eitz-habina-testing.streamlit.app/",
+    base_url: "https://eitz-habina-testing.onrender.com/",
   }));
 
   assert.equal(harness.window.dataLayer, undefined);

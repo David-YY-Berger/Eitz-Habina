@@ -18,13 +18,13 @@ cannot change them for you.
    |---|---|
    | Measurement ID | `G-9ZHLKD65GM` |
    | Stream ID | `16319805930` |
-   | Website URL | `https://eitz-habina.streamlit.app/` |
+   | Website URL | `https://eitz-habina.onrender.com/` |
 
 5. If the IDs do not match, stop and select the correct property/stream rather
    than creating another stream. You need the **Editor** or **Administrator**
    role on the property to change the settings below.
 
-`https://eitz-habina-testing.streamlit.app/` is the testing site and is
+`https://eitz-habina-testing.onrender.com/` is the testing site and is
 permanently excluded by the app: it never loads the GA tag or sends events,
 even with `admin=false`. Do not change the production stream's website URL to
 the testing URL. The website URL is the production deployment address; it can
@@ -125,7 +125,7 @@ it in reports or explorations; do not assume past events will be backfilled.
 ### Verify the integration
 
 1. Confirm the application changes are deployed to the configured site.
-2. Open `https://eitz-habina.streamlit.app/?admin=false` in a fresh test tab.
+2. Open `https://eitz-habina.onrender.com/?admin=false` in a fresh test tab.
    **This is a tracked visit** and will appear in the property's data. Do not
    use personal information in test searches.
 3. Navigate from Home to another page, run a source search with a public test
@@ -134,7 +134,7 @@ it in reports or explorations; do not assume past events will be backfilled.
    `search_entity_filter`, and `file_download`. Realtime can take a short time
    and may include other visitors. If the test browser uses ad blockers or
    prevents Google Analytics requests, events may not arrive.
-5. To test exclusion, open `https://eitz-habina.streamlit.app/?admin=true` in a
+5. To test exclusion, open `https://eitz-habina.onrender.com/?admin=true` in a
    **separate fresh tab**, navigate and reload. Check the browser's developer
    tools **Network** panel: that tab should not load `gtag/js` from
    `googletagmanager.com` or send Google Analytics collection requests. Filter
@@ -142,7 +142,7 @@ it in reports or explorations; do not assume past events will be backfilled.
    test. Realtime totals alone cannot prove exclusion when other people are
    using the site. `admin=false` explicitly re-enables tracking in that tab.
 6. Confirm the testing-site exclusion separately at
-   `https://eitz-habina-testing.streamlit.app/?admin=false`. Navigate and
+   `https://eitz-habina-testing.onrender.com/?admin=false`. Navigate and
    reload; the test tab should not load `gtag/js` or send GA collection
    requests. The testing site remains excluded even if `admin=false` is present.
 

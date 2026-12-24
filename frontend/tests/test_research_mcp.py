@@ -332,7 +332,7 @@ class ResearchMcpTests(unittest.TestCase):
         def secret(name):
             names.append(name)
             return {
-                "DEPLOYMENT_SETUP": "streamlit_prod",
+                "DEPLOYMENT_SETUP": "render_prod",
                 "DB_URI": "mongodb+srv://prod.example.invalid/",
                 "DB_READ_ONLY_USERNAME": "reader",
                 "DB_READ_ONLY_PASSWORD": "password",
@@ -360,7 +360,7 @@ class ResearchMcpTests(unittest.TestCase):
         def secret(name):
             names.append(name)
             return {
-                "DEPLOYMENT_SETUP": "streamlit_prod",
+                "DEPLOYMENT_SETUP": "render_prod",
                 "DB_URI": "mongodb+srv://prod.example.invalid/",
                 "DB_READ_ONLY_USERNAME": "reader",
                 "DB_READ_ONLY_PASSWORD": "password",
@@ -376,7 +376,7 @@ class ResearchMcpTests(unittest.TestCase):
         self.assertEqual(names, ["DEPLOYMENT_SETUP", "DB_URI", "DB_BT_USERNAME", "DB_BT_PASSWORD"])
         self.assertTrue(constructor.call_args.kwargs["ensure_indexes"])
 
-    @patch.dict(os.environ, {"DEPLOYMENT_SETUP": "streamlit_prod"})
+    @patch.dict(os.environ, {"DEPLOYMENT_SETUP": "render_prod"})
     def test_protocol_errors_do_not_expose_backend_exception(self):
         app = research.mcp.streamable_http_app()
         with patch.object(research, "_enqueue_mcp_metric") as enqueue, \

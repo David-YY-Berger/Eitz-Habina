@@ -26,7 +26,7 @@ pseudonymous; it is not a log archive.
 
 ## Exercises
 
-1. Draw failure paths: Streamlit unavailable, DB unreachable/permission denied,
+1. Draw failure paths: Render website unavailable, DB unreachable/permission denied,
    incompatible data or missing GridFS index, slow model download/startup,
    search memory exhaustion, and a discontinued MCP endpoint. For each, identify
    an observable symptom, safe action and escalation decision.
@@ -82,7 +82,7 @@ queries or credentials appear in the sampled logs. Existing GA4 reports remain
 separate from these operational measurements.
 
 **References:** [existing metrics and privacy](../frontend/metrics.md);
-[Streamlit status](https://docs.streamlit.io/deploy/streamlit-community-cloud/status);
+[Render status](https://status.render.com/);
 [recovery plan](02-database.md).
 
 ## Eitz Habina context for a standalone podcast
@@ -99,8 +99,7 @@ contains passages, `Graphs` contains entities, relationships and passage metadat
 and `Faiss` contains FAISS semantic and BM25 keyword indexes. Tanach and Babylonian
 Talmud are currently populated; Talmud Yerushalmi, Midrash and Mishna are planned.
 As the corpus grows, storage, memory and search latency may change, so operational
-measurements matter. The user intends to keep the Streamlit website and use Render
-for MCP. Railway is unsupported and its combined Docker path has been removed. The
-MCP entrypoint is locally tested but still needs hosted verification. The app already has
+measurements matter. The production and testing website and MCP services run on
+Render. The MCP entrypoint is locally tested but still needs hosted verification. The app already has
 privacy-conscious GA4 usage analytics, but the proposed operational baselines,
 smoke-test review and incident exercises are not implied by those analytics.

@@ -8,8 +8,8 @@ from system_common.SystemFunctions import get_secret
 
 
 _DEPLOYMENTS = {
-    DeploymentSetup.STREAMLIT_PROD: "prod",
-    DeploymentSetup.STREAMLIT_TESTING: "test",
+    DeploymentSetup.RENDER_PROD: "prod",
+    DeploymentSetup.RENDER_TESTING: "test",
 }
 _SETTINGS = {
     "prod": ("DB_URI", "DB_BT_USERNAME", "DB_BT_PASSWORD",

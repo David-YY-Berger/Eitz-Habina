@@ -18,16 +18,16 @@ PAGE = ROOT / "mcp_cloud" / "page.py"
 
 class McpCloudTests(unittest.TestCase):
     def test_standalone_page_reuses_translated_mcp_page(self):
-        with patch.dict(os.environ, {"DEPLOYMENT_SETUP": "streamlit_testing", "MCP_ENABLED": "true"}):
+        with patch.dict(os.environ, {"DEPLOYMENT_SETUP": "render_testing", "MCP_ENABLED": "true"}):
             page = AppTest.from_file(str(PAGE)).run(timeout=30)
             self.assertFalse(page.exception)
-            self.assertEqual(page.code[0].value, "https://eitz-habina-mcp-testing.onrender.com/")
+            self.assertEqual(page.code[0].value, "https://eitz-habina-testing-mcp.onrender.com/")
             self.assertEqual(page.subheader[0].value, "What is an MCP?")
             page.radio[0].set_value("he").run(timeout=30)
             self.assertFalse(page.exception)
             self.assertNotEqual(page.subheader[0].value, "What is an MCP?")
-            self.assertEqual(page.code[0].value, "https://eitz-habina-mcp-testing.onrender.com/")
-        with patch.dict(os.environ, {"DEPLOYMENT_SETUP": "streamlit_testing", "MCP_ENABLED": "false"}):
+            self.assertEqual(page.code[0].value, "https://eitz-habina-testing-mcp.onrender.com/")
+        with patch.dict(os.environ, {"DEPLOYMENT_SETUP": "render_testing", "MCP_ENABLED": "false"}):
             page = AppTest.from_file(str(PAGE)).run(timeout=30)
             self.assertFalse(page.exception)
             self.assertTrue(page.warning)
@@ -52,7 +52,7 @@ with patch.object(config, "redis_url", return_value=None), \
         assert not response.json()["result"]["isError"], response.text
 """
         env = os.environ.copy()
-        env.update({"DEPLOYMENT_SETUP": "streamlit_testing", "MCP_ENABLED": "true"})
+        env.update({"DEPLOYMENT_SETUP": "render_testing", "MCP_ENABLED": "true"})
         result = subprocess.run(
             [sys.executable, "-c", script], cwd=ROOT, env=env,
             capture_output=True, text=True, timeout=60,
@@ -66,9 +66,9 @@ with patch.object(config, "redis_url", return_value=None), \
             "family_tree", "lineage_candidates", "lineage",
         }
         for setup, public_host, enabled in (
-            ("streamlit_prod", "eitz-habina-mcp.onrender.com", "true"),
-            ("streamlit_testing", "eitz-habina-mcp-testing.onrender.com", "true"),
-            ("streamlit_testing", "eitz-habina-mcp-testing.onrender.com", "false"),
+            ("render_prod", "eitz-habina-prod-mcp.onrender.com", "true"),
+            ("render_testing", "eitz-habina-testing-mcp.onrender.com", "true"),
+            ("render_testing", "eitz-habina-testing-mcp.onrender.com", "false"),
         ):
             with self.subTest(setup=setup, enabled=enabled), socket.socket() as sock:
                 sock.bind(("127.0.0.1", 0))

@@ -17,7 +17,7 @@ and data flows, use the feature guides below.
 - `streamlit_app.py` is the deployment entrypoint. `frontend/app.py` initializes
   the language, renders the header and language
   selector, registers the pages, and runs the page selected by `st.navigation`.
-  A localized banner identifies admin mode and the Streamlit testing site; both
+  A localized banner identifies admin mode and the Render testing site; both
   banners appear when applicable.
   The header (`components/header.py`) links the title and icon to Home and the
   Sefaria banner to the external site. A localized copyright notice appears in
@@ -121,25 +121,24 @@ Backend data the frontend reads/searches comes from `backend/app/controllers/`
 
 ## Deployment
 
-Use `streamlit_app.py` as the Streamlit Community Cloud **Main file path**.
+Use `streamlit_app.py` as the Render website service entrypoint. Its command is
+`python -m streamlit run streamlit_app.py --server.address 0.0.0.0 --server.port $PORT`.
 Do not start
 `frontend/app.py` directly: Streamlit can discover `frontend/pages/` as legacy
 standalone pages and run them without the shared app initialization.
 
-Set `DEPLOYMENT_SETUP` separately on each deployment; its public URL is derived from it,
-including the scheme, for example `https://eitz-habina.streamlit.app/` on
-Community Cloud. The repository supports only `streamlit_prod` and
-`streamlit_testing`; Railway is unsupported and its deployment code has been removed.
-This controls generated links and the analytics origin; see [metrics](metrics.md).
-The website runs on Streamlit Community Cloud. The Render Blueprint configures two
-separate MCP services (production and testing); their `onrender.com` URLs are
-placeholders until the assigned URLs are verified. See
-[MCP deployment and access](../app/mcp.md) for database access and verification.
+The root `render.yaml` Blueprint defines four Render services. Website service
+`eitz-habina` uses `DEPLOYMENT_SETUP=render_prod` and
+`eitz-habina-testing` uses `render_testing`; the same settings are applied to
+their matching MCP services. They determine the public website/MCP URLs, selected
+database, and analytics behavior; see [metrics](metrics.md). Build each service with
+`pip install -r requirements.txt`. Set DB credentials privately in each Render
+service's environment; the Blueprint leaves them unsynced. See
+[MCP deployment and access](../app/mcp.md) for the service map and verification.
 
 ## requirements.txt is the deployment manifest
 
-`requirements.txt` (repo root) is installed by Streamlit Community Cloud and the Render
-MCP services — it must only
+`requirements.txt` (repo root) is installed by all four Render services — it must only
 list packages actually imported by `frontend/`, `backend/`, `research_mcp.py`,
 `mcp_cloud/`, or `mcp_render/`, and it must pip-resolve cleanly
 (no conflicting pins). `backend/models_db` and `backend/models_dto` use `pydantic`, so it

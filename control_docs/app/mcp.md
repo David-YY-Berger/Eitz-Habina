@@ -2,34 +2,39 @@
 
 The MCP URL is chosen by the `DEPLOYMENT_SETUP` system variable (see
 [Deployment setups](../devops/01-environments.md#deployment-setups)):
-`streamlit_prod` -> `https://eitz-habina-mcp.onrender.com/`,
-`streamlit_testing` -> `https://eitz-habina-mcp-testing.onrender.com/`. These are
-proposed Render subdomains/placeholders; replace them with the exact URLs Render
-assigns if they differ. The MCP setup page shows only the URL for the selected
-environment, even in admin mode. The website stays on Streamlit Community Cloud;
-the MCP is a separate Render web service. No MCP authentication is required.
+`render_prod` -> `https://eitz-habina-prod-mcp.onrender.com/`,
+`render_testing` -> `https://eitz-habina-testing-mcp.onrender.com/`. The MCP
+setup page shows only the URL for the selected environment, even in admin mode.
+The website and separate MCP server for each environment run as Render web services.
+No MCP authentication is required.
 Support for remote MCP and its setup varies by chat provider. Railway is unsupported;
 its deployment code, URLs, and combined Docker/nginx path have been removed.
 
 ## Render deployment
 
-The root [`render.yaml`](../../render.yaml) Blueprint defines two Python web services
-from this repository: `eitz-habina-mcp` and `eitz-habina-mcp-testing`. Each installs
-`requirements.txt`, runs `uvicorn mcp_render.app:app --host 0.0.0.0 --port $PORT`,
-and uses `GET /health` as its Render health check. `mcp_render.app` exposes the
-Streamable HTTP MCP at `/`, validates `DEPLOYMENT_SETUP`, and forces
-`EITZ_DB_READ_ONLY=true`. The Render URL host is also used by the MCP transport's
-host validation; keep the service names and `MCP_URLS` in
+The root [`render.yaml`](../../render.yaml) Blueprint defines four Python web services:
+
+| Environment | Website service | Website URL | Website start command | MCP service | MCP URL |
+|---|---|---|---|---|---|
+| Production | `eitz-habina` | `https://eitz-habina.onrender.com/` | `python -m streamlit run streamlit_app.py --server.address 0.0.0.0 --server.port $PORT` | `eitz-habina-prod-mcp` | `https://eitz-habina-prod-mcp.onrender.com/` |
+| Testing | `eitz-habina-testing` | `https://eitz-habina-testing.onrender.com/` | `python -m streamlit run streamlit_app.py --server.address 0.0.0.0 --server.port $PORT` | `eitz-habina-testing-mcp` | `https://eitz-habina-testing-mcp.onrender.com/` |
+
+All four services build with `pip install -r requirements.txt`. Each MCP service
+runs `uvicorn mcp_render.app:app --host 0.0.0.0 --port $PORT` and uses
+`GET /health` as its Render health check. Website services use `GET /_stcore/health`.
+`mcp_render.app` exposes the Streamable HTTP MCP at `/`, validates
+`DEPLOYMENT_SETUP`, and forces `EITZ_DB_READ_ONLY=true`. The MCP URL host is also
+used by transport host validation; keep service names and `MCP_URLS` in
 `system_common/DeploymentSetup.py` aligned.
 
-To deploy, create a **Blueprint** in Render from this repository and review the two
-services before applying it. Set the production service's `DB_URI`,
+To deploy, create a **Blueprint** in Render from this repository and review all four
+services before applying it. Set the production website and MCP services' `DB_URI`,
 `DB_READ_ONLY_USERNAME`, and `DB_READ_ONLY_PASSWORD` to the production reader
-credentials. Set the testing service's `TEST_DB_URI`,
+credentials. Set the testing website and MCP services' `TEST_DB_URI`,
 `TEST_DB_READ_ONLY_USERNAME`, and `TEST_DB_READ_ONLY_PASSWORD` to the separate
 testing reader credentials. The Blueprint marks these values `sync: false`, so
-enter them privately in Render; never commit them or send them in chat. Both services
-set the matching `DEPLOYMENT_SETUP` and read-only flag. Use only MongoDB users with
+enter them privately in Render; never commit them or send them in chat. Each service
+sets the matching `DEPLOYMENT_SETUP` and `EITZ_DB_READ_ONLY=true`. Use only MongoDB users with
 `read` access to `Sources`, `Graphs`, and `Faiss`, including GridFS collections,
 and ensure the required indexes already exist. See
 [database configuration](../devops/02-database.md).
@@ -46,10 +51,11 @@ Render explicitly cautions against using Free instances for production applicati
 The Free plan, Atlas limits, and this workload's memory/concurrency fit are not
 reliability guarantees. Measure and verify them before relying on the service.
 
-After deployment, copy each exact public URL from Render. If it differs from the
-placeholder, update `MCP_URLS` in `system_common/DeploymentSetup.py` and redeploy
-the website and both MCP services so the advertised URL, host validation, and
-deployed endpoint agree. Verify `/health`, MCP initialization and tool discovery,
+The Render service names are chosen to match the supplied `onrender.com` domains.
+If Render assigns a different domain, update the corresponding website or MCP URL
+in `system_common/DeploymentSetup.py` and redeploy so generated links, analytics
+origins and MCP host validation agree. Verify both websites, MCP `/health`,
+initialization and tool discovery,
 and a real read-only research call against each environment. Local tests do not
 prove that Render, Atlas permissions/network access, the assigned URLs, or resource
 fit are correct. A browser visiting the MCP root sees protocol responses, not the
@@ -74,9 +80,9 @@ in the MCP host's environment; do not put it in the repository or MCP client URL
 `G-9ZHLKD65GM` web stream. MCP clients do not need the secret or any additional
 setup.
 
-MCP tool calls are never sent to analytics on `streamlit_testing`. Elsewhere, add
+MCP tool calls are never sent to analytics on `render_testing`. Elsewhere, add
 `?admin=true` to the server URL to opt out (for example
-`https://eitz-habina-mcp.onrender.com/?admin=true`). This is an analytics
+`https://eitz-habina-prod-mcp.onrender.com/?admin=true`). This is an analytics
 opt-out, not authentication or access control. `admin=false` explicitly enables
 collection for that MCP connection; invalid or repeated conflicting values
 fail closed as opted out. The MCP setup page does not advertise a separate admin URL.
