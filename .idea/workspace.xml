@@ -20,41 +20,7 @@
       <change afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/backups/2026-11-17_11-32-41 - before merging entities/Graphs/relations.metadata.json" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/backups/2026-11-17_11-32-41 - before merging entities/Graphs/src_metadata.bson" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/backups/2026-11-17_11-32-41 - before merging entities/Graphs/src_metadata.metadata.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.github/workflows/tests.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/tests.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/db/DBFactory.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/db/DBFactory.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend_pipeline/QA/Tests/test_database_isolation.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend_pipeline/QA/Tests/test_database_isolation.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/control_docs/app/mcp.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/app/mcp.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/control_docs/devops/01-environments.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/devops/01-environments.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/control_docs/devops/02-database.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/devops/02-database.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/control_docs/devops/03-containers.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/devops/03-containers.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/control_docs/devops/04-cicd.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/devops/04-cicd.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/control_docs/devops/05-kubernetes.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/devops/05-kubernetes.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/control_docs/devops/07-cloud-production.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/devops/07-cloud-production.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/control_docs/devops/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/devops/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/control_docs/frontend/google_analytics_setup.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/frontend/google_analytics_setup.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/control_docs/frontend/metrics.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/frontend/metrics.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/control_docs/frontend/overview.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/frontend/overview.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/control_docs/frontend/system_monitor.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/frontend/system_monitor.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/control_docs/program_overview.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/program_overview.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/components/metrics_client/metrics.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/components/metrics_client/metrics.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/components/metrics_client/metrics.test.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/components/metrics_client/metrics.test.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/tests/test_deployment_entrypoint.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/tests/test_deployment_entrypoint.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/tests/test_descendants.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/tests/test_descendants.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/tests/test_mcp_cloud.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/tests/test_mcp_cloud.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/tests/test_mcp_render.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/tests/test_mcp_render.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/tests/test_mcp_setup.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/tests/test_mcp_setup.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/tests/test_metrics.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/tests/test_metrics.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/tests/test_metrics_client.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/tests/test_metrics_client.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/tests/test_places_visited.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/tests/test_places_visited.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/tests/test_research_mcp.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/tests/test_research_mcp.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/tests/test_system_monitor.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/tests/test_system_monitor.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mcp_cloud/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/mcp_cloud/app.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/render.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/render.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/research_mcp.py" beforeDir="false" afterPath="$PROJECT_DIR$/research_mcp.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/run_tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/run_tests.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/system_common/DeploymentSetup.py" beforeDir="false" afterPath="$PROJECT_DIR$/system_common/DeploymentSetup.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/system_common/UrlPaths.py" beforeDir="false" afterPath="$PROJECT_DIR$/system_common/UrlPaths.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Eitz-Habina_data_files/MERGE_NOTES_SUMMARY.md" beforeDir="false" afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/MERGE_NOTES_SUMMARY.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Eitz-Habina_data_files/add_role_timeperiod_notes.py" beforeDir="false" afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/add_role_timeperiod_notes.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Eitz-Habina_data_files/real_data/merge_review/prefix_matches/confidence_person_prefix_matches.md" beforeDir="false" />
@@ -136,6 +102,29 @@
     </task>
     <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="master" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="test commit" />
