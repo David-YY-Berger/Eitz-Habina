@@ -1,85 +1,68 @@
 # Part 3 — Docker and local Compose
 
-[Contents](README.md) · **Prerequisites:** none for the image lab; Part 2 for a
-fixture-backed DB · **Effort:** 4–8 hours · **Cost:** local only
+[Contents](README.md) · **Prerequisites:** none for image builds; Part 2 for a
+fixture-backed database · **Effort:** 4–8 hours · **Cost:** local only
 
-## The idea
+## Current state
 
-An **image** is a versioned filesystem and startup recipe; a **container** is a
-running instance of it. A Dockerfile builds an image in layers. Compose describes
-multiple local containers and their network. A **volume** survives a container
-restart, whereas the container filesystem should be considered disposable. None of
-these is itself a backup. Linux containers on Windows typically use WSL 2.
+The repository has production-oriented image recipes:
 
-For a podcast: explain image vs container vs volume, port publishing versus
-container-to-container DNS, and why pinning dependencies and minimizing image
-contents help reproduce a deployment.
+- [`Dockerfile.web`](../../Dockerfile.web) runs the Streamlit website.
+- [`Dockerfile.mcp`](../../Dockerfile.mcp) runs the standalone ASGI MCP without
+  installing Streamlit.
 
-## Current deployment boundary
+Both use shared dependencies from `requirements-common.txt`. The root
+`requirements.txt` adds Streamlit and remains the dependency entrypoint used by
+the Render Blueprint. Render still runs native Python services; the Dockerfiles
+are not wired to a provider. No Compose file or bundled MongoDB service exists.
+The images have not yet been built and verified on a Docker-enabled host.
 
-There is no checked-in Dockerfile, Compose file, or container entrypoint.
-`render.yaml` configures four native Python web services: two Streamlit websites
-using `streamlit_app.py` and two MCP services using `mcp_render.app:app`. Render
-builds them from `requirements.txt`; they do not build a Docker image.
+## Goals
 
-The application requirements include `sentence-transformers`, FAISS and other
-substantial dependencies, so any future container build would need measured build
-size, model downloads, memory and cold starts.
+Understand image versus container, build context and `.dockerignore`, port
+publishing, health checks, runtime secrets, and data persistence. Measure image
+size, cold startup, model download behavior, and memory use; the shared search
+stack includes FAISS and Sentence Transformers.
 
 ## Labs
 
-1. Use a throwaway local directory and a minimal educational Dockerfile; do not
-   add a provider deployment configuration to this repository as part of the lab.
-   Use personal-use Docker Desktop if its current license applies, or another
-   compatible free container runtime; see [Docker Desktop license](https://docs.docker.com/subscription-billing/desktop-license/).
-2. Exclude `.env`, secrets, backups, virtual environments and generated data via an
-   audited build context/`.dockerignore`. Never bake credentials into an image.
-3. Run a local container with non-production configuration and explicitly published
-   loopback port. Pass secrets via an untracked local mechanism, not image build
-   arguments, committed Compose files, terminal transcripts or logs. Container
-   environment values can still be inspected by local administrators.
-4. Optionally add a Compose file with app + Mongo and a **named local development
-   volume**, plus the synthetic fixture from Part 2. Inside the app container,
-   `localhost` means the app container, not the database container: use the Compose
-   service name in the selected non-production `TEST_DB_URI`. Restrict any published
-   database port to loopback; configure authentication
-   or keep the disposable DB inaccessible beyond the local network.
-5. Verify readiness, not just container existence: inspect logs without credentials,
-   open Streamlit, run a real fixture-backed search, restart the app and demonstrate
-   volume persistence. Observe that startup ordering alone does not ensure DB
-   readiness. Define and test graceful failure/retry behavior.
-6. As an experiment, stop and remove only this lab's named containers; retain its
-   volume unless you explicitly intend to destroy the disposable data. Verify any
-   volume's identity before removal. Never point a destructive exercise at production.
+1. Audit the build context before building. The Dockerfiles use `COPY . .`;
+   `.dockerignore` excludes secrets, backups, environments, and generated files,
+   but currently does not exclude `Notes/` or `screenshots/`.
+2. From the repository root, build either image:
 
-**Optional:** compare container process memory with and without similarity search,
-and compare a Streamlit-only process with the two-process MCP configuration. Measure
-after a representative query; cold import is not peak usage.
+   ```powershell
+   docker build -f Dockerfile.web -t eitz-habina-web .
+   docker build -f Dockerfile.mcp -t eitz-habina-mcp .
+   ```
+
+3. Run only with an explicitly selected, verified non-production database and
+   read-only credentials. Supply secrets at runtime, never as build arguments or
+   committed files. Restrict locally published ports to loopback.
+4. Verify `/_stcore/health` for the website and `/health` for the MCP, then run
+   representative fixture-backed searches. Health endpoints confirm process
+   responsiveness, not database permissions or search correctness.
+5. Optionally add a local Compose setup with an app, a disposable MongoDB, and a
+   named development volume. Inside Compose, use the database service name—not
+   `localhost`—in `TEST_DB_URI`. Restrict any published database port to loopback.
+6. Test restart behavior, readiness, graceful shutdown, and any volume persistence.
+   Remove only lab-owned containers; verify a volume's identity before deleting it.
+   Never point destructive exercises at production.
 
 ## Done when
 
-A fresh local image runs the actual app against a verified non-production fixture,
-search works, secrets aren't in the image/build context, and you can explain what
-survives a restart. If the fixture is not ready, document the build/start lab as
-partial rather than claiming end-to-end success.
+The selected image builds, runs against a verified non-production fixture, serves
+its health endpoint, and completes representative searches. Secrets are absent
+from the image and build context, and the operator can explain what survives a
+container restart. If the fixture or Docker host is unavailable, record the lab
+as incomplete rather than claiming end-to-end verification.
 
-**References:** [Docker concepts](https://docs.docker.com/get-started/docker-concepts/);
-[Compose](https://docs.docker.com/compose/); [current frontend deployment](../frontend/overview.md).
+## Project context
 
-## Eitz Habina context for a standalone podcast
-
-Eitz-Habina helps people research Torah sources through
-Hebrew and English passage search, entity and number searches, and relationship
-trees that link back to supporting sources. An offline pipeline gets passages from
-Sefaria and uses language-model-assisted extraction, validation and review to
-prepare metadata. The online app reads that prepared data; metadata can contain
-errors and the population pipeline is not the focus of this plan.
-
-The online app is Python and Streamlit, with backend logic in the same application
-process. MongoDB stores passages in `Sources`, entities and relationships in
-`Graphs`, and FAISS semantic and BM25 keyword search indexes in `Faiss`. Tanach and
-Babylonian Talmud are currently populated; Talmud Yerushalmi, Midrash and Mishna
-are planned. The production and testing website and MCP services run on Render.
-The MCP entrypoint has local tests but its hosted deployment remains to be verified. A local
-fixture-backed container setup described above is a learning goal, not an already
-isolated test environment.
+The website uses Streamlit; the MCP is a separate Streamable HTTP service with no
+user-facing UI. Both use shared backend search code. MongoDB stores source,
+graph, and search-index data; the container images do not contain or back up this
+data. Testing selection does not itself prove database isolation. Use verified
+read-only database users and consult
+[`../conventions/safety_and_testing.md`](../conventions/safety_and_testing.md)
+before any database write or recovery operation.

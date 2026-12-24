@@ -20,6 +20,13 @@
       <change afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/backups/2026-11-17_11-32-41 - before merging entities/Graphs/relations.metadata.json" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/backups/2026-11-17_11-32-41 - before merging entities/Graphs/src_metadata.bson" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/backups/2026-11-17_11-32-41 - before merging entities/Graphs/src_metadata.metadata.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.dockerignore" beforeDir="false" afterPath="$PROJECT_DIR$/.dockerignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/control_docs/app/mcp.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/app/mcp.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/control_docs/devops/01-environments.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/devops/01-environments.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/control_docs/devops/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/devops/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/control_docs/plans/03-containers.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/plans/03-containers.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/control_docs/plans/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/control_docs/plans/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Eitz-Habina_data_files/MERGE_NOTES_SUMMARY.md" beforeDir="false" afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/MERGE_NOTES_SUMMARY.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Eitz-Habina_data_files/add_role_timeperiod_notes.py" beforeDir="false" afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/add_role_timeperiod_notes.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Eitz-Habina_data_files/real_data/merge_review/prefix_matches/confidence_person_prefix_matches.md" beforeDir="false" />

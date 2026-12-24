@@ -15,7 +15,11 @@ defaulting to production.
 The root `render.yaml` Blueprint defines all four services. Production and testing
 websites run `streamlit_app.py`; production and testing MCP services run
 `mcp_render.app:app`. All use native Python processes and the root `requirements.txt`;
-the Blueprint does not build Docker images.
+the Blueprint does not build Docker images. Optional production-oriented image
+recipes are available as [`Dockerfile.web`](../../Dockerfile.web) and
+[`Dockerfile.mcp`](../../Dockerfile.mcp), explained in the
+[container walkthrough](../plans/03-containers.md). They are not wired to Render
+and have not been verified by a local Docker build.
 
 ## Configuration boundaries
 

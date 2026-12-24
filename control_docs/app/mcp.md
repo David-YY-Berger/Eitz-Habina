@@ -27,6 +27,13 @@ runs `uvicorn mcp_render.app:app --host 0.0.0.0 --port $PORT` and uses
 used by transport host validation; keep service names and `MCP_URLS` in
 `system_common/DeploymentSetup.py` aligned.
 
+The MCP is an independent ASGI service, not a Streamlit page or UI. The optional
+[`Dockerfile.mcp`](../../Dockerfile.mcp) starts `mcp_render.app:app` with Uvicorn
+and uses `requirements-mcp.txt`, which omits Streamlit while retaining the shared
+search dependencies. This image recipe does not change the Render Blueprint or
+the MCP contract; see the [container walkthrough](../plans/03-containers.md) for
+its runtime configuration and verification limits.
+
 To deploy, create a **Blueprint** in Render from this repository and review all four
 services before applying it. Set the production website and MCP services' `DB_URI`,
 `DB_READ_ONLY_USERNAME`, and `DB_READ_ONLY_PASSWORD` to the production reader

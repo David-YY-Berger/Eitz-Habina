@@ -17,7 +17,8 @@ Implementation and learning plans live in [`../plans/`](../plans/README.md), inc
 
 - environment and release work;
 - database isolation and recovery setup;
-- Docker and local Compose;
+- local Compose and container validation (image recipes are documented in
+  [`../plans/03-containers.md`](../plans/03-containers.md));
 - CI/CD and supply-chain automation;
 - local Kubernetes;
 - operational baselines, smoke tests and incident exercises;
