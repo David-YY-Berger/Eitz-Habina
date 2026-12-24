@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="25ce6985-04dc-4fd1-9c0c-0a16747cca5a" name="Changes" comment="test commit">
+    <list default="true" id="25ce6985-04dc-4fd1-9c0c-0a16747cca5a" name="Changes" comment="commit python version">
       <change afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/backups/2026-11-06_13-10-42 - cleaned number of citations/Sources/TN.bson" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/backups/2026-11-06_13-10-42 - cleaned number of citations/Sources/TN.metadata.json" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/backups/2026-11-17_11-32-41 - before merging entities/Faiss/bm25_data.chunks.bson" afterDir="false" />
@@ -20,7 +20,6 @@
       <change afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/backups/2026-11-17_11-32-41 - before merging entities/Graphs/relations.metadata.json" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/backups/2026-11-17_11-32-41 - before merging entities/Graphs/src_metadata.bson" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/backups/2026-11-17_11-32-41 - before merging entities/Graphs/src_metadata.metadata.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Eitz-Habina_data_files/MERGE_NOTES_SUMMARY.md" beforeDir="false" afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/MERGE_NOTES_SUMMARY.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Eitz-Habina_data_files/add_role_timeperiod_notes.py" beforeDir="false" afterPath="$PROJECT_DIR$/../Eitz-Habina_data_files/add_role_timeperiod_notes.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../Eitz-Habina_data_files/real_data/merge_review/prefix_matches/confidence_person_prefix_matches.md" beforeDir="false" />
@@ -100,7 +99,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798122983876</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="commit python version">
+      <option name="closed" value="true" />
+      <created>1798138210002</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1798138210002</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -128,6 +135,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="test commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="test commit" />
+    <MESSAGE value="commit python version" />
+    <option name="LAST_COMMIT_MESSAGE" value="commit python version" />
   </component>
 </project>

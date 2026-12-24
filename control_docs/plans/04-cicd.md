@@ -1,4 +1,8 @@
-# Part 4 — CI/CD and software supply chain
+# Part 4 — CI/CD and supply-chain plan
+
+**Status: partly existing, mostly proposed work.** The checked-in test workflow is
+the current baseline; deployment promotion and gated release automation are not yet
+implemented.
 
 [Contents](README.md) · **Prerequisites:** none for offline CI; Parts 1–2 for
 staging and promotion · **Effort:** 1–2 days · **Cost:** local or eligible free CI

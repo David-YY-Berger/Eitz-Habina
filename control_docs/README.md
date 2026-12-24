@@ -9,7 +9,8 @@ govern how these docs get used and maintained.
 | Doc | Covers |
 |---|---|
 | [`program_overview.md`](program_overview.md) | End-to-end map of the data pipeline, persisted data, website/backend request flow, MCP interface, and operational boundaries. |
-| [`devops/README.md`](devops/README.md) | Modular, free-first DevOps learning and implementation roadmap for the app. |
+| [`devops/README.md`](devops/README.md) | Current Render, MongoDB, backup/restore and system-monitor implementation facts. |
+| [`plans/README.md`](plans/README.md) | Future environment, database, container, CI/CD, Kubernetes, observability and cloud plans. |
 
 ## Data model
 | Doc | Covers |
