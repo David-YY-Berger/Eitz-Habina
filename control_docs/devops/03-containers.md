@@ -18,9 +18,10 @@ contents help reproduce a deployment.
 ## Current deployment boundary
 
 There is no checked-in Dockerfile, Compose file, or container entrypoint. Streamlit
-Community Cloud runs `streamlit_app.py` for the website and `mcp_cloud/app.py` for
-the separately hosted MCP apps. The user plans to host MCP on Render, but no Render
-deployment configuration or endpoint URL is checked in. Railway is unsupported;
+Community Cloud runs `streamlit_app.py` for the website. `render.yaml` configures
+two native Python web services for the MCP; they run `mcp_render.app:app` directly
+and do not build a Docker image. Their proposed public URLs remain placeholders until
+the services are created and verified. Railway is unsupported;
 its combined Docker/nginx deployment path has been removed and must not be treated
 as a restorable configuration.
 

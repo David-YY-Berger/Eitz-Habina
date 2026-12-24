@@ -70,8 +70,8 @@ lists never mix even when they share one free Redis database.
 | `REDIS_URL_<SETUP>` | Optional setup-specific legacy Redis URL; takes precedence over the shared URL |
 | `MCP_HEALTH_URL` | Optional override of the probed MCP health URL |
 
-Set them as Streamlit Cloud secrets (web app **and** the separate MCP app, because
-both write). Add them to the Render service environment if/when MCP moves there.
+Set them as Streamlit Cloud secrets for each website deployment and as environment
+variables on each Render MCP service, because both write audit events.
 Never commit them. For the shared Upstash database, configure
 `DEPLOYMENT_SETUP` correctly on each app. The monitor code restricts its audit reads and
 writes to that setup's `eitz:<setup>:` key namespace. This is **logical separation only**:

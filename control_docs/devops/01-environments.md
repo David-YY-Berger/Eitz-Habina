@@ -40,20 +40,21 @@ analytics behavior. The options are the `DeploymentSetup` enum in
 
 | `DEPLOYMENT_SETUP` | Deployment URL | MCP URL | Analytics |
 |---|---|---|---|
-| `streamlit_prod` | https://eitz-habina.streamlit.app/ | https://eitz-habina-mcp.streamlit.app/ | On (unless `admin=true`) |
-| `streamlit_testing` | https://eitz-habina-testing.streamlit.app/ | https://eitz-habina-mcp-testing.streamlit.app/ | Always off (site and MCP) |
+| `streamlit_prod` | https://eitz-habina.streamlit.app/ | https://eitz-habina-mcp.onrender.com/ | On (unless `admin=true`) |
+| `streamlit_testing` | https://eitz-habina-testing.streamlit.app/ | https://eitz-habina-mcp-testing.onrender.com/ | Always off (site and MCP) |
 
-The MCP setup page shows only the current setup's MCP URL, even in admin mode. An
-invalid or missing value fails rather than defaulting to production, except that
+The MCP URLs are proposed Render service domains/placeholders until the services are
+created and their assigned public URLs confirmed. The MCP setup page shows only the
+current setup's MCP URL, even in admin mode. An invalid or missing value fails rather than defaulting to production, except that
 `BASE_URL` falls back to the public Streamlit production URL for tooling that runs
-without a deployment. The Render MCP URL is not configured yet; the two known MCP URLs
-remain the Streamlit Community Cloud apps until that endpoint is supplied.
+without a deployment. `DEPLOYMENT_SETUP` continues to mean the app/data environment;
+the MCP hosting provider is Render, not a new deployment-environment value.
 `EITZ_HABINA_BASE_URL` is no longer read.
 
 **Redis audit store.** Each setup writes its audit lists under its own key prefix
 (`eitz:streamlit_prod:*`, `eitz:streamlit_testing:*`) in one free
 Upstash Redis database (`REDIS_URL`); `REDIS_URL_<SETUP>` optionally gives a setup its own
-database. Add the URL as a secret to every deployment and to each MCP app, since both write.
+database. Add the URL as a secret to every website and Render MCP service, since both write.
 Unset means the audit is silently disabled. Details: [system monitor](../frontend/system_monitor.md).
 
 ## Tasks and choices
@@ -84,9 +85,9 @@ URLs, or combined Docker/nginx entrypoint, and there is no Railway restore path.
 This only changes repository support; it does not stop or delete any remote service.
 Verify external services and credentials in their provider accounts.
 
-The website's configured production deployment is Streamlit Community Cloud, with
-separate Streamlit MCP URLs currently listed in code. Render is the planned MCP host;
-update the MCP URL configuration after its public endpoint is known. See
+The website's configured production deployment is Streamlit Community Cloud. The
+Render Blueprint defines separate production and testing MCP services; update the
+MCP URL configuration if their assigned public endpoints differ from the placeholders. See
 [MCP deployment](../app/mcp.md).
 
 ## Done when
@@ -115,7 +116,8 @@ The website is a Python Streamlit app whose backend logic reads MongoDB: `Source
 holds passages, `Graphs` holds entities, relationships and passage metadata, and
 `Faiss` holds semantic and keyword search indexes. The populated corpus is currently
 Tanach and Babylonian Talmud; Talmud Yerushalmi, Midrash and Mishna are planned.
-The user intends to retain the public Streamlit website and use Render for MCP.
+The public website remains on Streamlit Community Cloud; the Render Blueprint
+configures the MCP service pair.
 Railway is unsupported and its deployment code and combined container path are
 removed. The existing Streamlit testing site previously pointed to production; the
 code now supports a separate Free test cluster, which must be provisioned and

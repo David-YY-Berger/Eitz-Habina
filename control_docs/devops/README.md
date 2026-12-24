@@ -27,10 +27,11 @@ A module marked as dependent on another can still be read independently.
 
 - Keep the public app on Streamlit Community Cloud. Railway is unsupported: its
   deployment selection, URLs, and combined Docker/nginx path have been removed.
-- The current code points production and testing MCP URLs at separate Community
-  Cloud apps running `mcp_cloud/app.py`. Render is the planned MCP host, but its
-  public URL is not configured; update the URL table when that endpoint is known.
-  The separate main website still uses `streamlit_app.py`.
+- The website remains on Streamlit Community Cloud and uses `streamlit_app.py`.
+  `render.yaml` defines separate production and testing MCP web services on Render;
+  their current `onrender.com` URLs are placeholders until the services are created
+  and their assigned endpoints verified. The MCP setup page displays those configured
+  URLs.
 - Use a separate Atlas Free project and cluster for testing. The code supports this,
   but until its target, permissions and app configuration are verified, the
   current testing site remains **not isolated**; never substitute production.
@@ -69,10 +70,9 @@ A module marked as dependent on another can still be read independently.
 - `DBFactory` selects `DB_URI` or `TEST_DB_URI` using the required deployment setting;
   app calls use the historically named `get_prod_db_mongo()` and a process-wide
   `DBapiMongoDB` singleton. Restart processes after changing targets.
-- No Dockerfile or provider-specific deployment configuration is checked in.
-  The repository's supported hosted website is Streamlit Community Cloud. Render
-  is the planned MCP host, but its public URL is not configured here yet; the
-  MCP setup page currently advertises the known Streamlit MCP apps.
+- No Dockerfile or Compose configuration is checked in. The repository has a Render
+  Blueprint for two MCP web services; the website remains on Streamlit Community Cloud.
+  The Render URL placeholders and service/resource fit still require owner verification.
 - Repository changes do not stop, delete, or verify external provider services.
   Confirm remote deployment and credential status directly with each provider.
 - A public `/system_monitor` page shows host health, MCP reachability and the last
@@ -99,10 +99,11 @@ unchanged free terms for years. Read the current terms before signing up, instal
 or deploying. Stop if a step requires a paid account, a trial, or a potentially
 chargeable resource; use the local or paper alternative instead. In particular:
 
-- Streamlit Community Cloud and Atlas Free are possible $0 hosting components, **not
-  guarantees** that the growing dataset or workload fits, or that the app is always
-  available. Atlas currently advertises 512 MB per free cluster; measure actual
-  logical/storage usage and provider-enforced limits rather than assuming it fits.
+- Streamlit Community Cloud, Render Free and Atlas Free are possible $0 hosting
+  components, **not guarantees** that the growing dataset or workload fits, or that
+  the app is always available. Render cautions against Free for production and may
+  spin services down or suspend them; Atlas currently advertises 512 MB per free
+  cluster. Measure actual usage and provider-enforced limits rather than assuming fit.
 - GitHub Actions standard hosted runners are free for public repositories; private
   repositories have included limits and potential charges. Artifacts, packages,
   large runners and other services have their own rules. A local runner or no CI is

@@ -40,12 +40,16 @@ the workloads or their shared capacity.
    against `admin`: the code adds `authSource=admin` when absent and rejects a different
    authentication database. Keep hosts, passwords and API keys out of Git, logs and chat.
    Confirm the production and test hosts differ.
-5. In each Streamlit app's **Settings → Secrets**, add its settings as root-level TOML
+5. In each Streamlit website app's **Settings → Secrets**, add its settings as root-level TOML
    strings. Set `DEPLOYMENT_SETUP="streamlit_prod"` on production and
    `DEPLOYMENT_SETUP="streamlit_testing"` on testing. Set only that environment's URI
-   and reader credentials from the table below,    and `EITZ_DB_READ_ONLY="true"`. Do not put writer or production credentials on
-   the testing website. Preserve other existing app secrets.
-   The site and MCP URLs are derived from `DEPLOYMENT_SETUP`. See [Streamlit secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management).
+   and reader credentials from the table below, and `EITZ_DB_READ_ONLY="true"`. Do not
+   put writer or production credentials on the testing website. Preserve other existing
+   app secrets. For the Render MCP services,
+   set the matching reader credentials privately in each service's Render environment;
+   never add them to `render.yaml`.
+   The site and MCP URLs are derived from `DEPLOYMENT_SETUP`. See [Streamlit secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management)
+   and [MCP deployment](../app/mcp.md) for Render configuration.
 6. On the operator machine, securely set the relevant variables for both clusters
    before a copy; set `DEPLOYMENT_SETUP` for ordinary scripts. Confirm each URI and
    username belong to the intended project. Restart processes after changing targets,

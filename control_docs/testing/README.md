@@ -45,7 +45,7 @@ Tests elsewhere may use their own fakes, mocks or temporary directories.
 From the app repository root:
 
 ```text
-python -m pip install -r mcp_cloud/requirements.txt
+python -m pip install -r requirements.txt
 python run_tests.py
 ```
 

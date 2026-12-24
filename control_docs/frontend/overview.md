@@ -131,15 +131,17 @@ including the scheme, for example `https://eitz-habina.streamlit.app/` on
 Community Cloud. The repository supports only `streamlit_prod` and
 `streamlit_testing`; Railway is unsupported and its deployment code has been removed.
 This controls generated links and the analytics origin; see [metrics](metrics.md).
-The website and its MCP apps use separate Streamlit Community Cloud entrypoints.
-Render is the planned MCP host, but its URL is not configured in the repository yet;
-the MCP setup page continues to show the current Streamlit MCP URLs. See
+The website runs on Streamlit Community Cloud. The Render Blueprint configures two
+separate MCP services (production and testing); their `onrender.com` URLs are
+placeholders until the assigned URLs are verified. See
 [MCP deployment and access](../app/mcp.md) for database access and verification.
 
 ## requirements.txt is the deployment manifest
 
-`requirements.txt` (repo root) is what Streamlit Community Cloud installs — it must only
-list packages actually imported by `frontend/`, `backend/`, `research_mcp.py`, or `mcp_cloud/`, and it must pip-resolve cleanly
+`requirements.txt` (repo root) is installed by Streamlit Community Cloud and the Render
+MCP services — it must only
+list packages actually imported by `frontend/`, `backend/`, `research_mcp.py`,
+`mcp_cloud/`, or `mcp_render/`, and it must pip-resolve cleanly
 (no conflicting pins). `backend/models_db` and `backend/models_dto` use `pydantic`, so it
 stays in this file; `pydantic-ai` (and the rest of the LLM pipeline stack) is only imported
 by `backend_pipeline/` (local data-population scripts), so it does **not** belong here.

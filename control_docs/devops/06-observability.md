@@ -68,7 +68,8 @@ only run the approved checks. Include candidates for:
 - Entity, number, relationship and tree journeys.
 - Shared links and PDF behavior.
 - Database outage/recovery and readiness, using only disposable data.
-- MCP only if it is successfully hosted in the Streamlit testing environment.
+- MCP only after the Render testing service is deployed and verified against the
+  isolated testing database.
 
 This is a future review task, not authorization to run tests now or a claim that each
 candidate already has a test.

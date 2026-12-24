@@ -20,8 +20,8 @@ DEPLOYMENT_URLS: dict[DeploymentSetup, str] = {
     DeploymentSetup.STREAMLIT_TESTING: "https://eitz-habina-testing.streamlit.app/",
 }
 MCP_URLS: dict[DeploymentSetup, str] = {
-    DeploymentSetup.STREAMLIT_PROD: "https://eitz-habina-mcp.streamlit.app/",
-    DeploymentSetup.STREAMLIT_TESTING: "https://eitz-habina-mcp-testing.streamlit.app/",
+    DeploymentSetup.STREAMLIT_PROD: "https://eitz-habina-mcp.onrender.com/",
+    DeploymentSetup.STREAMLIT_TESTING: "https://eitz-habina-mcp-testing.onrender.com/",
 }
 
 

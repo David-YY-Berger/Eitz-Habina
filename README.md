@@ -6,10 +6,11 @@ Eitz-Habina is an open-source research project for Torah sources. It organizes p
 
 [Explore the app](https://eitz-habina.streamlit.app/) · [Developer documentation](control_docs/README.md)
 
-The website is hosted on Streamlit Community Cloud. Railway is unsupported, and its
-deployment code and combined Docker/nginx setup have been removed. The MCP link below
-still uses the configured Streamlit endpoint; Render is planned, but its URL is not
-configured in the repository yet.
+The website is hosted on Streamlit Community Cloud. The separate MCP server is
+configured for Render; its `onrender.com` URLs in this repository are placeholders
+until the two Render services are created and their assigned URLs are verified.
+Railway is unsupported, and its deployment code and combined Docker/nginx setup have
+been removed.
 
 <div align="center">
 
@@ -27,7 +28,7 @@ configured in the repository yet.
 - **Search numbers:** find occurrences of numbers and related units in the sources.
 - **Check the sources:** results link back to source passages so you can review the text in context.
 
-The app also provides an [MCP interface](https://eitz-habina-mcp.streamlit.app/) for accessing the project’s data with compatible AI tools.
+The app also provides an [MCP interface](https://eitz-habina-mcp.onrender.com/) for accessing the project’s data with compatible AI tools.
 
 ## Sources and how it works
 

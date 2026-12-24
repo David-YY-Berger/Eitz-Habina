@@ -30,7 +30,7 @@ class DeploymentEntrypointTests(unittest.TestCase):
                      patch.object(PagesManager, "uses_pages_directory", None):
                     test_app.run(timeout=30)
                 self.assertFalse(test_app.exception)
-                self.assertEqual(test_app.code[0].value, "https://eitz-habina-mcp.streamlit.app/")
+                self.assertEqual(test_app.code[0].value, "https://eitz-habina-mcp.onrender.com/")
                 self.assertEqual(len(test_app.code), 1)
                 self.assertEqual(test_app.subheader[0].value, expected)
 

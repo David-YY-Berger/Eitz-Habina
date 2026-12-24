@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: eitz-habina-mcp
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn mcp_render.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DEPLOYMENT_SETUP
+        value: streamlit_prod
+      - key: EITZ_DB_READ_ONLY
+        value: "true"
+      - key: DB_URI
+        sync: false
+      - key: DB_READ_ONLY_USERNAME
+        sync: false
+      - key: DB_READ_ONLY_PASSWORD
+        sync: false
+
+  - type: web
+    name: eitz-habina-mcp-testing
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn mcp_render.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DEPLOYMENT_SETUP
+        value: streamlit_testing
+      - key: EITZ_DB_READ_ONLY
+        value: "true"
+      - key: TEST_DB_URI
+        sync: false
+      - key: TEST_DB_READ_ONLY_USERNAME
+        sync: false
+      - key: TEST_DB_READ_ONLY_PASSWORD
+        sync: false

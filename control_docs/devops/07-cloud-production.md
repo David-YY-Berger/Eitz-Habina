@@ -103,8 +103,8 @@ logical MongoDB databases: `Sources` for passages, `Graphs` for entities,
 relationships and passage metadata, and `Faiss` for FAISS semantic and BM25 keyword
 indexes. The current populated corpus is Tanach and Babylonian Talmud; Talmud
 Yerushalmi, Midrash and Mishna are planned. Their eventual size and traffic are
-unknown, so no free hosting fit is guaranteed. The user intends to keep the public
-Streamlit website and use Render for MCP. Railway is unsupported and its combined
-Docker path has been removed. The MCP entrypoint is locally tested but still needs hosted
-verification. AWS, GCP, OpenTofu and other hosting choices in this
+unknown, so no free hosting fit is guaranteed. The public website remains on
+Streamlit Community Cloud and the repository includes a Render Blueprint for MCP.
+Railway is unsupported and its combined Docker path has been removed. The Render MCP
+entrypoint has focused tests but still needs hosted verification. AWS, GCP, OpenTofu and other hosting choices in this
 module are learning or future options, not infrastructure already deployed.

@@ -18,7 +18,7 @@ class McpSetupTests(unittest.TestCase):
 
         self.assertEqual(
             streamlit.code.call_args_list,
-            [call("https://eitz-habina-mcp.streamlit.app/", language=None)],
+            [call("https://eitz-habina-mcp.onrender.com/", language=None)],
         )
         rendered_text = " ".join(
             str(call.args[0])
@@ -109,7 +109,7 @@ class McpSetupTests(unittest.TestCase):
             + [f"mcp_map_{group}" for group in mcp_setup.MCP_TOOL_GROUPS]
             + [f"mcp_example_answer_{example}" for example in mcp_setup.SEFARIA_EXAMPLE_SOURCES],
         )
-        self.assertEqual(streamlit.code.call_args.args[0], "https://eitz-habina-mcp.streamlit.app/")
+        self.assertEqual(streamlit.code.call_args.args[0], "https://eitz-habina-mcp.onrender.com/")
         rendered_text = " ".join(
             str(call.args[0])
             for name in ("markdown", "subheader", "caption")

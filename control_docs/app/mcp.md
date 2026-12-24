@@ -2,43 +2,58 @@
 
 The MCP URL is chosen by the `DEPLOYMENT_SETUP` system variable (see
 [Deployment setups](../devops/01-environments.md#deployment-setups)):
-`streamlit_prod` -> `https://eitz-habina-mcp.streamlit.app/`,
-`streamlit_testing` -> `https://eitz-habina-mcp-testing.streamlit.app/`. The MCP
-setup page shows only the URL of the current setup, even in admin mode. No MCP
-authentication is required. Support for remote MCP and its setup varies by chat provider.
-Render is the planned MCP host, but its URL is not configured in this repository yet;
-the setup page continues to show these known Streamlit MCP URLs until the Render URL
-is supplied. Railway is unsupported; its deployment code, URLs, and combined
-Docker/nginx path have been removed.
+`streamlit_prod` -> `https://eitz-habina-mcp.onrender.com/`,
+`streamlit_testing` -> `https://eitz-habina-mcp-testing.onrender.com/`. These are
+proposed Render subdomains/placeholders; replace them with the exact URLs Render
+assigns if they differ. The MCP setup page shows only the URL for the selected
+environment, even in admin mode. The website stays on Streamlit Community Cloud;
+the MCP is a separate Render web service. No MCP authentication is required.
+Support for remote MCP and its setup varies by chat provider. Railway is unsupported;
+its deployment code, URLs, and combined Docker/nginx path have been removed.
 
-## Current Streamlit Community Cloud configuration
+## Render deployment
 
-The current MCP URLs point to two separate Community Cloud apps from this
-repository, configured to run `mcp_cloud/app.py`. The intended subdomains are
-`eitz-habina-mcp` and `eitz-habina-mcp-testing`, respectively. The entrypoint's
-`mcp_cloud/requirements.txt` includes the shared requirements and pins Streamlit
-1.68.0, whose ASGI app support serves the existing MCP alongside the standalone
-information page. The main website continues to use `streamlit_app.py`.
+The root [`render.yaml`](../../render.yaml) Blueprint defines two Python web services
+from this repository: `eitz-habina-mcp` and `eitz-habina-mcp-testing`. Each installs
+`requirements.txt`, runs `uvicorn mcp_render.app:app --host 0.0.0.0 --port $PORT`,
+and uses `GET /health` as its Render health check. `mcp_render.app` exposes the
+Streamable HTTP MCP at `/`, validates `DEPLOYMENT_SETUP`, and forces
+`EITZ_DB_READ_ONLY=true`. The Render URL host is also used by the MCP transport's
+host validation; keep the service names and `MCP_URLS` in
+`system_common/DeploymentSetup.py` aligned.
 
-For Streamlit-hosted MCP apps, set root-level Secrets as described in
-[database configuration](../devops/02-database.md):
-production uses `DEPLOYMENT_SETUP="streamlit_prod"` and the production `DB_*`
-reader settings; testing uses `DEPLOYMENT_SETUP="streamlit_testing"` and the
-separate testing `TEST_DB_*` reader settings. Use read-only MongoDB accounts and
-existing indexes. Optionally add `GA4_API_SECRET` for production MCP metrics;
-testing never sends them. The MCP forces read-only application mode.
+To deploy, create a **Blueprint** in Render from this repository and review the two
+services before applying it. Set the production service's `DB_URI`,
+`DB_READ_ONLY_USERNAME`, and `DB_READ_ONLY_PASSWORD` to the production reader
+credentials. Set the testing service's `TEST_DB_URI`,
+`TEST_DB_READ_ONLY_USERNAME`, and `TEST_DB_READ_ONLY_PASSWORD` to the separate
+testing reader credentials. The Blueprint marks these values `sync: false`, so
+enter them privately in Render; never commit them or send them in chat. Both services
+set the matching `DEPLOYMENT_SETUP` and read-only flag. Use only MongoDB users with
+`read` access to `Sources`, `Graphs`, and `Faiss`, including GridFS collections,
+and ensure the required indexes already exist. See
+[database configuration](../devops/02-database.md).
 
-The browser and Streamable HTTP MCP clients use the same root URL. A browser
-shows the existing translated MCP page, not the full website. `MCP_ENABLED=false`
-disables the protocol and shows the existing unavailable warning; an invalid
-value fails startup. Restart after changing settings.
+Optionally set `GA4_API_SECRET` on production for MCP tool metrics and configure the
+Redis variables documented in [system monitor](../frontend/system_monitor.md).
+Testing MCP metrics remain disabled. The old `mcp_cloud/app.py` Streamlit wrapper is
+not used by the Render Blueprint and can remain only as a transition/legacy entrypoint.
 
-Community Cloud apps sleep after inactivity and may need a person to wake them
-in a browser before an MCP client can connect. Deployment, chosen subdomains,
-database permissions, actual resource fit, and Gemini compatibility must be
-verified on the hosted apps; local tests alone do not prove them. After deployment,
-check browser rendering, MCP initialization and tool discovery, and a real
-read-only research call for each environment.
+Render Free web services spin down after 15 minutes without inbound traffic and can
+take about a minute to wake. The free instance hours are shared across the workspace;
+free services can also be suspended for usage limits or external-traffic patterns.
+Render explicitly cautions against using Free instances for production applications.
+The Free plan, Atlas limits, and this workload's memory/concurrency fit are not
+reliability guarantees. Measure and verify them before relying on the service.
+
+After deployment, copy each exact public URL from Render. If it differs from the
+placeholder, update `MCP_URLS` in `system_common/DeploymentSetup.py` and redeploy
+the website and both MCP services so the advertised URL, host validation, and
+deployed endpoint agree. Verify `/health`, MCP initialization and tool discovery,
+and a real read-only research call against each environment. Local tests do not
+prove that Render, Atlas permissions/network access, the assigned URLs, or resource
+fit are correct. A browser visiting the MCP root sees protocol responses, not the
+translated information page; the website's MCP setup page is the user guide.
 
 ## GA4 MCP metrics
 
@@ -61,7 +76,7 @@ setup.
 
 MCP tool calls are never sent to analytics on `streamlit_testing`. Elsewhere, add
 `?admin=true` to the server URL to opt out (for example
-`https://eitz-habina-mcp.streamlit.app/?admin=true`). This is an analytics
+`https://eitz-habina-mcp.onrender.com/?admin=true`). This is an analytics
 opt-out, not authentication or access control. `admin=false` explicitly enables
 collection for that MCP connection; invalid or repeated conflicting values
 fail closed as opted out. The MCP setup page does not advertise a separate admin URL.
@@ -110,9 +125,9 @@ results rather than being guessed.
 
 ## Health endpoint and call audit
 
-`GET /health` on the MCP (also forwarded by the Streamlit Cloud `McpRouter`) returns
-JSON with CPU/memory stats, uptime,
-tools exposed and calls since start. It is read by `/system_monitor`. Every tool call is also
+`GET /health` on the MCP returns JSON with CPU/memory stats, uptime, tools exposed,
+and calls since start. It is read by `/system_monitor`; it confirms the server is
+running, not that MongoDB queries will succeed. Every tool call is also
 written to the capped Redis list `eitz:{DEPLOYMENT_SETUP}:mcp_calls` (last 100) with tool,
 outcome, duration, clipped arguments and a pseudonymous session id (caller IP via
 `X-Forwarded-For` + user agent, or `Mcp-Session-Id` when sent). See
@@ -120,16 +135,12 @@ outcome, duration, clipped arguments and a pseudonymous session id (caller IP vi
 
 ## Local server and deployment boundaries
 
-To run MCP locally, configure the selected URI, reader, `DEPLOYMENT_SETUP`, and
-`EITZ_DB_READ_ONLY=true`, then run `python research_mcp.py`; it listens on
-`127.0.0.1:8502/mcp`. The MCP server is a separate process from the website.
+To run the Render ASGI entrypoint locally, configure the selected reader,
+`DEPLOYMENT_SETUP`, and then run
+`python -m uvicorn mcp_render.app:app --host 127.0.0.1 --port 8502`. It serves MCP
+at `/` and health at `/health`. The MCP server is a separate process from the website.
 
-The configured hosted MCP URLs currently point to the separate Streamlit Community
-Cloud apps described above. Render is planned but has no endpoint configured here;
-once its public URL is known, update `MCP_URLS` in
-`system_common/DeploymentSetup.py` and verify `/health`, initialization, tool
-discovery, and a real read-only research call. The repository has no Railway
-deployment support or restore path. Hosted credentials must use a MongoDB user with
+Hosted credentials must use a MongoDB user with
 **read only** access to the `Sources`, `Graphs`, and `Faiss` databases, including
 the GridFS collections. MongoDB permissions, not MCP tool annotations, enforce the
 read-only guarantee. Existing indexes must already be present, since app startup

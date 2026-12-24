@@ -122,8 +122,9 @@ click-through to their sources. See [`app/controllers.md`](app/controllers.md) a
 
 `research_mcp.py` exposes a separate, read-only MCP interface that reuses the backend
 controllers and logic. It is not the population pipeline and does not provide database
-write tools. The website and its MCP interface are separate Streamlit Community Cloud
-apps. Render is the planned MCP host, but its URL is not configured in this repository yet.
+write tools. The website is hosted on Streamlit Community Cloud; `render.yaml` configures
+separate production and testing Render MCP services. Their `onrender.com` URLs are
+placeholders until the services are created and the assigned endpoints are verified.
 Railway is unsupported; its deployment code and combined container path have been removed.
 Deployment, database permissions, and MCP scope are described in [`app/mcp.md`](app/mcp.md).
 
