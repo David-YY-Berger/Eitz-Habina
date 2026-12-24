@@ -1,4 +1,4 @@
-# bs"d - lehagdil torah velahadir!
+# bs"d - lehagdil torah velahadir
 
 from frontend.app import main
 
